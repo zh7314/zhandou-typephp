@@ -1,0 +1,954 @@
+=== TITLE screen=title ===
+[span.m-tag#] B4
+[span.#] Port Authority Breach Unit
+[span.m-dim#] Saltline Terminal · 05:42
+[h1.m-word#] SALTLINE
+[p.m-premise#] The port’s security net has gone feral. Cut its three uplinks. Reach the boat.
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[button.btn m-only-narrow#] Controls
+[p.m-note#] Every surface, machine and sound is generated in your browser. Nothing is downloaded.
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[div.m-k#] Operation on hold
+[h2.m-h#] Paused
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[div.m-k#] Breacher down
+[h2.m-h#] Signal lost
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[div.m-k#] Berth 4 · Debrief
+[h2.m-h#] Saltline is dark
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] Look
+[dd.#] Mouse
+[dt.#] Fire
+[dd.#] Left button
+[dt.#] Aim
+[dd.#] Right button
+[dt.#] Reload
+[kbd.#] R
+[dt.#] Cut relay
+[dd.#] Hold
+[kbd.#] E
+[dt.#] Jump
+[kbd.#] Space
+[dt.#] Sprint
+[kbd.#] Shift
+[dt.#] Crouch
+[dd.#] or
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] Melee
+[kbd.#] F
+[dt.#] Pause
+[dd.#] or
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] If the browser will not capture the mouse, hold a mouse button and drag to look (left also fires, right also aims). Arrow keys or turn, fires.
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] Enter
+[h3.#] Touch
+[dt.#] Move
+[dd.#] Left thumb, anywhere
+[dt.#] Look
+[dd.#] Drag the right side
+[dt.#] Fire
+[dd.#] Hold FIRE, drag to track
+[dt.#] Aim
+[dd.#] AIM toggles
+[dt.#] Reload
+[dd.#] RLD
+[dt.#] Jump
+[dd.#] JUMP
+[dt.#] Cut relay
+[dd.#] Hold USE at a relay
+[dt.#] Sprint
+[dd.#] Push the stick fully forward
+[h3.#] Gamepad
+[p.panel-note#] Sticks move and look · RT fire · LT aim · A jump · B crouch · X reload · Y cut relay · L3 sprint · Start pause.
+[b.#] Saltline Terminal · Berth 4 · 05:42
+[span.#] Port Authority Breach Unit — one breacher, no backup
+--- otherUi ---
+[b.card#] W
+[b.num#] 285
+[b.num#] 300
+[b.ic#] NW
+[b.num#] 330
+[b.num#] 345
+[b.card#] N
+[b.num#] 015
+[b.num#] 030
+[b.ic#] NE
+[b.num#] 060
+[b.num#] 075
+[b.card#] E
+[b.num#] 105
+[b.num#] 120
+[b.ic#] SE
+[b.num#] 150
+[b.num#] 165
+[b.card#] S
+[b.num#] 195
+[b.num#] 210
+[b.ic#] SW
+[b.num#] 240
+[b.num#] 255
+[b.card#] W
+[b.num#] 285
+[b.num#] 300
+[b.ic#] NW
+[b.num#] 330
+[b.num#] 345
+[b.card#] N
+[b.num#] 015
+[b.num#] 030
+[b.ic#] NE
+[b.num#] 060
+[b.num#] 075
+[b.card#] E
+[div.h-heading#] 000
+[div.h-k#] Objective
+[span.#] Relays
+[b.#] 0/3
+[span.h-key#] E
+[div.h-k#] Vitals
+[b.h-hp-n#] 100
+[b.h-ammo-n#] 30
+[span.h-ammo-r#] 120
+[span.comms-who#] Control
+[span.#] Port Authority Breach Unit
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+shot -> ui_title.png
+
+=== SETTINGS PANEL ===
+[span.m-tag#] B4
+[span.#] Port Authority Breach Unit
+[span.m-dim#] Saltline Terminal · 05:42
+[h1.m-word#] SALTLINE
+[p.m-premise#] The port’s security net has gone feral. Cut its three uplinks. Reach the boat.
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[button.btn m-only-narrow#] Controls
+[p.m-note#] Every surface, machine and sound is generated in your browser. Nothing is downloaded.
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[div.m-k#] Operation on hold
+[h2.m-h#] Paused
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[div.m-k#] Breacher down
+[h2.m-h#] Signal lost
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[div.m-k#] Berth 4 · Debrief
+[h2.m-h#] Saltline is dark
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] Look
+[dd.#] Mouse
+[dt.#] Fire
+[dd.#] Left button
+[dt.#] Aim
+[dd.#] Right button
+[dt.#] Reload
+[kbd.#] R
+[dt.#] Cut relay
+[dd.#] Hold
+[kbd.#] E
+[dt.#] Jump
+[kbd.#] Space
+[dt.#] Sprint
+[kbd.#] Shift
+[dt.#] Crouch
+[dd.#] or
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] Melee
+[kbd.#] F
+[dt.#] Pause
+[dd.#] or
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] If the browser will not capture the mouse, hold a mouse button and drag to look (left also fires, right also aims). Arrow keys or turn, fires.
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] Enter
+[h3.#] Touch
+[dt.#] Move
+[dd.#] Left thumb, anywhere
+[dt.#] Look
+[dd.#] Drag the right side
+[dt.#] Fire
+[dd.#] Hold FIRE, drag to track
+[dt.#] Aim
+[dd.#] AIM toggles
+[dt.#] Reload
+[dd.#] RLD
+[dt.#] Jump
+[dd.#] JUMP
+[dt.#] Cut relay
+[dd.#] Hold USE at a relay
+[dt.#] Sprint
+[dd.#] Push the stick fully forward
+[h3.#] Gamepad
+[p.panel-note#] Sticks move and look · RT fire · LT aim · A jump · B crouch · X reload · Y cut relay · L3 sprint · Start pause.
+[b.#] Saltline Terminal · Berth 4 · 05:42
+[span.#] Port Authority Breach Unit — one breacher, no backup
+shot -> ui_settings.png
+
+=== CONTROLS TAB ===
+[span.m-tag#] B4
+[span.#] Port Authority Breach Unit
+[span.m-dim#] Saltline Terminal · 05:42
+[h1.m-word#] SALTLINE
+[p.m-premise#] The port’s security net has gone feral. Cut its three uplinks. Reach the boat.
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[button.btn m-only-narrow#] Controls
+[p.m-note#] Every surface, machine and sound is generated in your browser. Nothing is downloaded.
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[div.m-k#] Operation on hold
+[h2.m-h#] Paused
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[div.m-k#] Breacher down
+[h2.m-h#] Signal lost
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[div.m-k#] Berth 4 · Debrief
+[h2.m-h#] Saltline is dark
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] Look
+[dd.#] Mouse
+[dt.#] Fire
+[dd.#] Left button
+[dt.#] Aim
+[dd.#] Right button
+[dt.#] Reload
+[kbd.#] R
+[dt.#] Cut relay
+[dd.#] Hold
+[kbd.#] E
+[dt.#] Jump
+[kbd.#] Space
+[dt.#] Sprint
+[kbd.#] Shift
+[dt.#] Crouch
+[dd.#] or
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] Melee
+[kbd.#] F
+[dt.#] Pause
+[dd.#] or
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] If the browser will not capture the mouse, hold a mouse button and drag to look (left also fires, right also aims). Arrow keys or turn, fires.
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] Enter
+[h3.#] Touch
+[dt.#] Move
+[dd.#] Left thumb, anywhere
+[dt.#] Look
+[dd.#] Drag the right side
+[dt.#] Fire
+[dd.#] Hold FIRE, drag to track
+[dt.#] Aim
+[dd.#] AIM toggles
+[dt.#] Reload
+[dd.#] RLD
+[dt.#] Jump
+[dd.#] JUMP
+[dt.#] Cut relay
+[dd.#] Hold USE at a relay
+[dt.#] Sprint
+[dd.#] Push the stick fully forward
+[h3.#] Gamepad
+[p.panel-note#] Sticks move and look · RT fire · LT aim · A jump · B crouch · X reload · Y cut relay · L3 sprint · Start pause.
+[b.#] Saltline Terminal · Berth 4 · 05:42
+[span.#] Port Authority Breach Unit — one breacher, no backup
+
+=== IN GAME HUD (screen=none) ===
+--- menu ---
+[span.m-tag#] B4
+[span.#] Port Authority Breach Unit
+[span.m-dim#] Saltline Terminal · 05:42
+[h1.m-word#] SALTLINE
+[p.m-premise#] The port’s security net has gone feral. Cut its three uplinks. Reach the boat.
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[button.btn m-only-narrow#] Controls
+[p.m-note#] Every surface, machine and sound is generated in your browser. Nothing is downloaded.
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[div.m-k#] Operation on hold
+[h2.m-h#] Paused
+[p.m-line#] Click the view to capture the mouse
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[div.m-k#] Breacher down
+[h2.m-h#] Signal lost
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[div.m-k#] Berth 4 · Debrief
+[h2.m-h#] Saltline is dark
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] Look
+[dd.#] Mouse
+[dt.#] Fire
+[dd.#] Left button
+[dt.#] Aim
+[dd.#] Right button
+[dt.#] Reload
+[kbd.#] R
+[dt.#] Cut relay
+[dd.#] Hold
+[kbd.#] E
+[dt.#] Jump
+[kbd.#] Space
+[dt.#] Sprint
+[kbd.#] Shift
+[dt.#] Crouch
+[dd.#] or
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] Melee
+[kbd.#] F
+[dt.#] Pause
+[dd.#] or
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] If the browser will not capture the mouse, hold a mouse button and drag to look (left also fires, right also aims). Arrow keys or turn, fires.
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] Enter
+[h3.#] Touch
+[dt.#] Move
+[dd.#] Left thumb, anywhere
+[dt.#] Look
+[dd.#] Drag the right side
+[dt.#] Fire
+[dd.#] Hold FIRE, drag to track
+[dt.#] Aim
+[dd.#] AIM toggles
+[dt.#] Reload
+[dd.#] RLD
+[dt.#] Jump
+[dd.#] JUMP
+[dt.#] Cut relay
+[dd.#] Hold USE at a relay
+[dt.#] Sprint
+[dd.#] Push the stick fully forward
+[h3.#] Gamepad
+[p.panel-note#] Sticks move and look · RT fire · LT aim · A jump · B crouch · X reload · Y cut relay · L3 sprint · Start pause.
+[b.#] Saltline Terminal · Berth 4 · 05:42
+[span.#] Port Authority Breach Unit — one breacher, no backup
+--- otherUi ---
+[b.#] A
+[span.#] 34m
+[b.#] B
+[span.#] 39m
+[b.#] C
+[span.#] 55m
+[b.card#] W
+[b.num#] 285
+[b.num#] 300
+[b.ic#] NW
+[b.num#] 330
+[b.num#] 345
+[b.card#] N
+[b.num#] 015
+[b.num#] 030
+[b.ic#] NE
+[b.num#] 060
+[b.num#] 075
+[b.card#] E
+[b.num#] 105
+[b.num#] 120
+[b.ic#] SE
+[b.num#] 150
+[b.num#] 165
+[b.card#] S
+[b.num#] 195
+[b.num#] 210
+[b.ic#] SW
+[b.num#] 240
+[b.num#] 255
+[b.card#] W
+[b.num#] 285
+[b.num#] 300
+[b.ic#] NW
+[b.num#] 330
+[b.num#] 345
+[b.card#] N
+[b.num#] 015
+[b.num#] 030
+[b.ic#] NE
+[b.num#] 060
+[b.num#] 075
+[b.card#] E
+[b.#] A
+[span.#] 34m
+[b.#] B
+[span.#] 39m
+[b.#] C
+[span.#] 55m
+[div.h-heading#] 090
+[div.h-k#] Objective
+[div.h-obj-t#] Cu
+[span.#] Relays
+[b.#] 0/3
+[span.h-key#] E
+[div.h-k#] Vitals
+[b.h-hp-n#] 100
+[b.h-ammo-n#] 30
+[span.h-ammo-r#] 150
+[div.h-wname#] PAC-9 Longshore
+[span.comms-who#] Control
+[span.#] Port Authority Breach Unit
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+shot -> ui_hud.png
+
+=== AFTER ESC (screen=none, state=playing) ===
+[span.m-tag#] B4
+[span.#] Port Authority Breach Unit
+[span.m-dim#] Saltline Terminal · 05:42
+[h1.m-word#] SALTLINE
+[p.m-premise#] The port’s security net has gone feral. Cut its three uplinks. Reach the boat.
+[button.btn primary#] Deploy
+[button.btn#] Settings
+[button.btn m-only-narrow#] Controls
+[p.m-note#] Every surface, machine and sound is generated in your browser. Nothing is downloaded.
+[span.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] Look
+[kbd.#] Mouse
+[span.#] Fire
+[kbd.#] LMB
+[span.#] Aim
+[kbd.#] RMB
+[span.#] Reload
+[kbd.#] R
+[span.#] Cut relay
+[kbd.#] E
+[span.#] Jump
+[kbd.#] Space
+[span.#] Sprint
+[kbd.#] Shift
+[span.#] Crouch
+[kbd.#] C
+[span.#] Pause
+[kbd.#] Esc
+[em.#] Touch
+[span.#] Left thumb moves
+[span.#] Right thumb looks
+[span.#] Fire · Aim · Reload · Jump on screen
+[div.m-k#] Operation on hold
+[h2.m-h#] Paused
+[p.m-line#] Mouse capture unavailable — move the mouse to look, rest it at a screen edge to keep turning · click fires · arrows or IJKL also turn
+[button.btn primary#] Resume
+[button.btn#] Settings
+[button.btn#] Controls
+[button.btn#] Restart mission
+[div.m-k#] Breacher down
+[h2.m-h#] Signal lost
+[dt.#] Time survived
+[dd.#] 00:00
+[dt.#] Relays cut
+[dd.#] 0/3
+[button.btn primary#] Retry
+[div.m-k#] Berth 4 · Debrief
+[h2.m-h#] Saltline is dark
+[span.#] Rating
+[b.#] Clean
+[dt.#] Time
+[dd.#] 00:00
+[dt.#] Accuracy
+[dd.#] 0%
+[dt.#] Machines destroyed
+[dd.#] 0
+[dt.#] Retries
+[dd.#] 0
+[button.btn primary#] Redeploy
+[button.tab#] Settings
+[button.tab#] Controls
+[button.btn small#] Close
+[label.#l-q] Graphics quality
+[button.#] low
+[button.#] medium
+[button.#] high
+[button.#] ultra
+[label.#] Mouse sensitivity
+[output.#] 1.00×
+[label.#l-inv] Invert Y
+[span.#] Off
+[label.#] Master volume
+[output.#] 80%
+[label.#] Field of view
+[output.#] 74°
+[label.#l-fs] Display
+[span.#fs-t] Enter fullscreen
+[p.panel-note#] Quality was picked for this device (low). Lower it if the frame rate struggles.
+[h3.#] Keyboard · Mouse
+[dt.#] Move
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] Look
+[dd.#] Mouse
+[dt.#] Fire
+[dd.#] Left button
+[dt.#] Aim
+[dd.#] Right button
+[dt.#] Reload
+[kbd.#] R
+[dt.#] Cut relay
+[dd.#] Hold
+[kbd.#] E
+[dt.#] Jump
+[kbd.#] Space
+[dt.#] Sprint
+[kbd.#] Shift
+[dt.#] Crouch
+[dd.#] or
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] Melee
+[kbd.#] F
+[dt.#] Pause
+[dd.#] or
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] If the browser will not capture the mouse, hold a mouse button and drag to look (left also fires, right also aims). Arrow keys or turn, fires.
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] Enter
+[h3.#] Touch
+[dt.#] Move
+[dd.#] Left thumb, anywhere
+[dt.#] Look
+[dd.#] Drag the right side
+[dt.#] Fire
+[dd.#] Hold FIRE, drag to track
+[dt.#] Aim
+[dd.#] AIM toggles
+[dt.#] Reload
+[dd.#] RLD
+[dt.#] Jump
+[dd.#] JUMP
+[dt.#] Cut relay
+[dd.#] Hold USE at a relay
+[dt.#] Sprint
+[dd.#] Push the stick fully forward
+[h3.#] Gamepad
+[p.panel-note#] Sticks move and look · RT fire · LT aim · A jump · B crouch · X reload · Y cut relay · L3 sprint · Start pause.
+[b.#] Saltline Terminal · Berth 4 · 05:42
+[span.#] Port Authority Breach Unit — one breacher, no backup
+shot -> ui_paused.png
+errors: (无)

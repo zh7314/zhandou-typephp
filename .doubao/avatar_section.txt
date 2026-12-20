@@ -1,0 +1,610 @@
+// ---------------------------------------------------------------- 远端化身
+  // 第三人称战术干员：躯干/四肢按关节分组（髋-膝-踝、腰-胸-头、肩-上臂），
+  // 持枪动作直接克隆原版第一人称 viewmodel（G.weapon.root：PAC-9 高精度枪模 + 战术手套 + 袖管），
+  // 动作由状态旗标（蹲/疾跑/开镜）+ 采样速度/垂直速度驱动：步态两骨 IK、腾空收腿、落地缓冲。
+  const AVATAR_COLORS = [0x6ec6ff, 0xffc857, 0x7be495, 0xff8fa3, 0xb39ddb, 0x4dd0c8];
+  const AV_REST = { hipsY: 0.98, hipDrop: -0.03, hipX: 0.105, thighLen: 0.45, shinLen: 0.40 };
+  let AV_ASSETS = null;
+  const AV_ACCENTS = new Map();
+
+  function avatarAccent(T, color) {
+    let a = AV_ACCENTS.get(color);
+    if (a) return a;
+    a = {
+      lens: new T.MeshStandardMaterial({ color: color, roughness: 0.2, metalness: 0.35, emissive: color, emissiveIntensity: 0.28, side: T.DoubleSide }),
+      band: new T.MeshStandardMaterial({ color: color, roughness: 0.55, metalness: 0.1, side: T.DoubleSide }),
+      patch: new T.MeshStandardMaterial({ color: color, roughness: 0.7, metalness: 0.05 }),
+    };
+    AV_ACCENTS.set(color, a);
+    return a;
+  }
+
+  // 几何体与基础材质全队共享（每进程只建一次）；只有识别色材质按颜色缓存
+  function avatarAssets(T) {
+    if (AV_ASSETS) return AV_ASSETS;
+    const std = (color, roughness, metalness, extra) => new T.MeshStandardMaterial(Object.assign({ color: color, roughness: roughness, metalness: metalness || 0 }, extra || {}));
+    const m = {
+      cloth: std(0x2b3138, 0.9, 0.03),
+      pants: std(0x30363d, 0.92, 0.03),
+      vest: std(0x3f4a3a, 0.86, 0.05),
+      pouch: std(0x4b5642, 0.88, 0.04),
+      pack: std(0x394336, 0.88, 0.04),
+      rubber: std(0x1a1e22, 0.94, 0.02),
+      boot: std(0x1f2327, 0.8, 0.08),
+      helmet: std(0x323941, 0.58, 0.22),
+      metal: std(0x272c32, 0.4, 0.62),
+      polymer: std(0x1f2429, 0.72, 0.24),
+      glove: std(0x978c6a, 0.84, 0.03),
+      goggleFrame: std(0x15181c, 0.6, 0.3, { side: T.DoubleSide }),
+    };
+    const g = {
+      // 腿/脚
+      thigh: new T.CylinderGeometry(0.092, 0.078, 0.45, 10),
+      shin: new T.CylinderGeometry(0.073, 0.056, 0.40, 10),
+      cuff: new T.CylinderGeometry(0.064, 0.08, 0.09, 10),
+      knee: new T.SphereGeometry(0.072, 10, 8),
+      bootUpper: new T.BoxGeometry(0.115, 0.13, 0.145),
+      bootToe: new T.BoxGeometry(0.112, 0.085, 0.15),
+      sole: new T.BoxGeometry(0.125, 0.03, 0.3),
+      thighRing: new T.CylinderGeometry(0.097, 0.097, 0.03, 12),
+      holster: new T.BoxGeometry(0.05, 0.17, 0.1),
+      holsterGrip: new T.BoxGeometry(0.03, 0.085, 0.04),
+      dropPouch: new T.BoxGeometry(0.07, 0.13, 0.09),
+      // 躯干
+      pelvis: new T.CylinderGeometry(0.17, 0.158, 0.18, 12),
+      belt: new T.CylinderGeometry(0.178, 0.176, 0.055, 12),
+      buckle: new T.BoxGeometry(0.05, 0.045, 0.02),
+      beltPouch: new T.BoxGeometry(0.07, 0.095, 0.05),
+      abdomen: new T.CylinderGeometry(0.165, 0.152, 0.22, 12),
+      chest: new T.CylinderGeometry(0.195, 0.17, 0.3, 12),
+      vestBody: new T.CylinderGeometry(0.203, 0.188, 0.28, 12),
+      frontPlate: new T.BoxGeometry(0.25, 0.25, 0.04),
+      backPlate: new T.BoxGeometry(0.27, 0.27, 0.045),
+      strap: new T.BoxGeometry(0.075, 0.05, 0.3),
+      magPouch: new T.BoxGeometry(0.062, 0.13, 0.04),
+      magTop: new T.BoxGeometry(0.045, 0.045, 0.03),
+      adminPouch: new T.BoxGeometry(0.11, 0.07, 0.03),
+      radio: new T.BoxGeometry(0.05, 0.11, 0.035),
+      antenna: new T.CylinderGeometry(0.006, 0.008, 0.2, 6),
+      sidePouch: new T.BoxGeometry(0.04, 0.1, 0.08),
+      backpack: new T.BoxGeometry(0.26, 0.3, 0.13),
+      packRoll: new T.CylinderGeometry(0.06, 0.06, 0.24, 10),
+      packPocket: new T.BoxGeometry(0.055, 0.18, 0.09),
+      packBand: new T.BoxGeometry(0.265, 0.04, 0.012),
+      // 手臂/手（上臂为关节骨骼，前臂+手用原版 viewmodel 克隆；gloveBox/foreArm 仅作兜底）
+      shoulder: new T.SphereGeometry(0.075, 12, 10),
+      elbow: new T.SphereGeometry(0.058, 10, 8),
+      upperArm: new T.CylinderGeometry(0.064, 0.052, 1, 10),
+      foreArm: new T.CylinderGeometry(0.042, 0.052, 1, 10),
+      armBand: new T.CylinderGeometry(0.067, 0.067, 0.05, 10, 1, true),
+      gloveBox: new T.BoxGeometry(0.075, 0.09, 0.1),
+      // 头部
+      neck: new T.CylinderGeometry(0.058, 0.068, 0.1, 10),
+      head: new T.SphereGeometry(0.105, 14, 12),
+      goggleBand: new T.CylinderGeometry(0.104, 0.104, 0.056, 14, 1, true, Math.PI - 0.95, 1.9),
+      lensBand: new T.CylinderGeometry(0.106, 0.106, 0.036, 14, 1, true, Math.PI - 0.9, 1.8),
+      helmetDome: new T.SphereGeometry(0.142, 16, 10, 0, Math.PI * 2, 0, 1.2),
+      helmetBand: new T.CylinderGeometry(0.142, 0.145, 0.03, 16, 1, true),
+      nvgMount: new T.BoxGeometry(0.05, 0.05, 0.03),
+      rail: new T.BoxGeometry(0.022, 0.035, 0.11),
+      earCup: new T.CylinderGeometry(0.042, 0.042, 0.045, 10),
+      micBoom: new T.BoxGeometry(0.016, 0.014, 0.13),
+      // 步枪（仅作 viewmodel 克隆失败时的兜底，沿 -Z 为枪口方向）
+      receiver: new T.BoxGeometry(0.05, 0.09, 0.3),
+      handguard: new T.BoxGeometry(0.048, 0.062, 0.3),
+      railTop: new T.BoxGeometry(0.03, 0.016, 0.4),
+      barrel: new T.CylinderGeometry(0.012, 0.012, 0.22, 8),
+      muzzle: new T.CylinderGeometry(0.021, 0.021, 0.07, 10),
+      stock: new T.BoxGeometry(0.045, 0.085, 0.24),
+      buttPad: new T.BoxGeometry(0.052, 0.11, 0.03),
+      pistolGrip: new T.BoxGeometry(0.036, 0.11, 0.05),
+      magazine: new T.BoxGeometry(0.032, 0.16, 0.065),
+      triggerGuard: new T.BoxGeometry(0.03, 0.012, 0.07),
+      sightBase: new T.BoxGeometry(0.045, 0.02, 0.09),
+      sightBody: new T.BoxGeometry(0.05, 0.055, 0.07),
+      sightGlass: new T.BoxGeometry(0.038, 0.04, 0.006),
+      foregrip: new T.CylinderGeometry(0.018, 0.02, 0.11, 8),
+    };
+    const add = (parent, geo, mat, x, y, z, rx, ry, rz, sx, sy, sz) => {
+      const mesh = new T.Mesh(geo, mat);
+      mesh.position.set(x || 0, y || 0, z || 0);
+      if (rx || ry || rz) mesh.rotation.set(rx || 0, ry || 0, rz || 0);
+      if (sx !== undefined) mesh.scale.set(sx, sy === undefined ? sx : sy, sz === undefined ? sx : sz);
+      parent.add(mesh);
+      return mesh;
+    };
+    const tmp = {
+      v1: new T.Vector3(), v2: new T.Vector3(), v3: new T.Vector3(),
+      v4: new T.Vector3(), v5: new T.Vector3(), vDown: new T.Vector3(0, -1, 0),
+      q1: new T.Quaternion(), q2: new T.Quaternion(), q3: new T.Quaternion(),
+    };
+    const poses = {
+      // 低姿持枪（枪托贴右肩前，枪口朝左下前方）⇄ 抵肩瞄准（枪口朝正前）
+      qLow: new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, -1), new T.Vector3(-0.28, -0.34, -0.90).normalize()),
+      qAim: new T.Quaternion(),
+      pLow: new T.Vector3(0.095, 0.19, -0.21),
+      pAim: new T.Vector3(0.115, 0.275, -0.16),
+      axisX: new T.Vector3(1, 0, 0),
+      axisY: new T.Vector3(0, 1, 0),
+    };
+    AV_ASSETS = { m: m, g: g, add: add, tmp: tmp, poses: poses };
+    return AV_ASSETS;
+  }
+
+  // 矢状面两骨腿 IK：目标点相对根节点（脚底 y=0、髋部中轴 z=0）
+  function avSolveLeg(leg, hipJY, targetY, targetZ, footPitch) {
+    const L1 = AV_REST.thighLen, L2 = AV_REST.shinLen;
+    let dy = targetY - hipJY, dz = targetZ;
+    let D = Math.sqrt(dy * dy + dz * dz);
+    const dMin = Math.abs(L1 - L2) + 0.02, dMax = L1 + L2 - 0.008;
+    if (D < dMin) {
+      if (D < 1e-4) { dy = -dMin; dz = 0; } else { const k = dMin / D; dy *= k; dz *= k; }
+      D = dMin;
+    } else if (D > dMax) {
+      const k = dMax / D; dy *= k; dz *= k; D = dMax;
+    }
+    const phi = Math.atan2(-dz, -dy); // 朝前（-Z）为正
+    const ca = (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D);
+    const cb = (L2 * L2 + D * D - L1 * L1) / (2 * L2 * D);
+    const A = Math.acos(Math.max(-1, Math.min(1, ca)));
+    const B = Math.acos(Math.max(-1, Math.min(1, cb)));
+    const thigh = phi + A;
+    const knee = -(A + B);
+    const shinRot = thigh + knee;
+    leg.hip.rotation.x = thigh;
+    leg.knee.rotation.x = knee;
+    leg.ankle.rotation.x = -shinRot + footPitch;
+  }
+
+  // 上臂骨骼：肩关节 pivot → 袖口末端 target（动态求方向与长度）
+  function avPlaceArm(pivot, mesh, elbow, band, sx, sy, sz, tx, ty, tz, tmp, shoulderMat) {
+    pivot.position.set(sx, sy, sz);
+    const dx = tx - sx, dy = ty - sy, dz = tz - sz;
+    const len = Math.max(0.10, Math.min(0.55, Math.sqrt(dx * dx + dy * dy + dz * dz)));
+    tmp.v4.set(dx, dy, dz);
+    if (tmp.v4.lengthSq() < 1e-8) tmp.v4.set(0, -1, 0);
+    tmp.v4.normalize();
+    pivot.quaternion.setFromUnitVectors(tmp.vDown, tmp.v4);
+    mesh.scale.y = len;
+    mesh.position.y = -len * 0.5;
+    if (elbow) elbow.position.y = -len;
+    if (band) band.position.y = -len * 0.52;
+  }
+
+  function ensureAvatar(pid) {
+    if (!G || !G.scene || !G.THREE) return null;
+    let peer = peers.get(pid);
+    if (!peer) return null;
+    if (peer.avatar) return peer.avatar;
+    const T = G.THREE;
+    try {
+      const A = avatarAssets(T);
+      const g = A.g, m = A.m, add = A.add;
+      const group = new T.Group();
+      let hash = 0;
+      for (let i = 0; i < pid.length; i++) hash = (hash * 31 + pid.charCodeAt(i)) >>> 0;
+      const accent = avatarAccent(T, AVATAR_COLORS[hash % AVATAR_COLORS.length]);
+
+      // ---- 骨架根：hips（骨盆 / 腰带，世界 y=0.98 为髋部支点）----
+      const hips = new T.Group();
+      hips.position.set(0, AV_REST.hipsY, 0);
+      group.add(hips);
+      add(hips, g.pelvis, m.pants, 0, 0, 0, 0, 0, 0, 1, 1, 0.7);
+      add(hips, g.belt, m.rubber, 0, 0.085, 0, 0, 0, 0, 1, 1, 0.72);
+      add(hips, g.buckle, m.metal, 0, 0.085, -0.128);
+      add(hips, g.beltPouch, m.pouch, -0.16, 0.04, 0.01);
+      add(hips, g.beltPouch, m.pouch, 0.16, 0.04, 0.01);
+      add(hips, g.beltPouch, m.pouch, 0, 0.03, 0.128);
+
+      // ---- 腿：髋关节(hip) → 膝关节(knee) → 踝关节(ankle) ----
+      const buildLeg = (side) => {
+        const hip = new T.Group();
+        hip.position.set(side * AV_REST.hipX, AV_REST.hipDrop, 0);
+        const knee = new T.Group();
+        knee.position.set(0, -AV_REST.thighLen, 0);
+        const ankle = new T.Group();
+        ankle.position.set(0, -AV_REST.shinLen, 0);
+        hip.add(knee); knee.add(ankle);
+        add(hip, g.thigh, m.pants, 0, -AV_REST.thighLen / 2, 0);
+        add(knee, g.knee, m.rubber, 0, -0.015, -0.043, 0, 0, 0, 1.05, 1.1, 0.9);
+        add(knee, g.shin, m.pants, 0, -AV_REST.shinLen / 2 + 0.01, 0);
+        add(knee, g.cuff, m.pants, 0, -AV_REST.shinLen + 0.035, 0);
+        // 靴子：脚底在 ankle 局部 y=-0.10，站立时正好贴地 y=0
+        add(ankle, g.bootUpper, m.boot, 0, -0.03, -0.02);
+        add(ankle, g.bootToe, m.boot, 0, -0.055, -0.145);
+        add(ankle, g.sole, m.rubber, 0, -0.085, -0.075);
+        if (side > 0) {
+          add(hip, g.thighRing, m.rubber, 0, -0.20, 0);
+          add(hip, g.thighRing, m.rubber, 0, -0.31, 0);
+          add(hip, g.holster, m.polymer, 0.105, -0.27, 0);
+          add(hip, g.holsterGrip, m.polymer, 0.115, -0.16, 0.015, 0, 0, 0.22);
+        } else {
+          add(hip, g.dropPouch, m.pouch, -0.10, -0.25, 0.01);
+        }
+        return { hip: hip, knee: knee, ankle: ankle };
+      };
+      const legL = buildLeg(-1), legR = buildLeg(1);
+      hips.add(legL.hip, legR.hip);
+
+      // ---- 躯干（相对 hips y=0.08 → 世界 1.06 为腰部支点） ----
+      const torso = new T.Group();
+      torso.position.set(0, 0.08, 0);
+      hips.add(torso);
+      add(torso, g.abdomen, m.cloth, 0, 0.11, 0, 0, 0, 0, 1, 1, 0.68);
+      add(torso, g.chest, m.cloth, 0, 0.34, 0, 0, 0, 0, 1, 1, 0.66);
+      add(torso, g.vestBody, m.vest, 0, 0.32, 0, 0, 0, 0, 1, 1, 0.7);
+      add(torso, g.frontPlate, m.vest, 0, 0.34, -0.14);
+      add(torso, g.backPlate, m.vest, 0, 0.35, 0.135);
+      add(torso, g.strap, m.vest, -0.11, 0.485, 0);
+      add(torso, g.strap, m.vest, 0.11, 0.485, 0);
+      for (let i = -1; i <= 1; i++) {
+        add(torso, g.magPouch, m.pouch, i * 0.072, 0.23, -0.172);
+        add(torso, g.magTop, m.metal, i * 0.072, 0.295, -0.176);
+      }
+      add(torso, g.adminPouch, m.pouch, 0, 0.405, -0.168);
+      add(torso, g.radio, m.rubber, -0.135, 0.4, -0.12, 0, 0.35, 0);
+      add(torso, g.antenna, m.rubber, -0.152, 0.555, -0.1, 0, 0, 0.1);
+      add(torso, g.sidePouch, m.pouch, -0.19, 0.19, 0);
+      add(torso, g.sidePouch, m.pouch, 0.19, 0.19, 0);
+      // 背包 + 顶部卷包 + 识别横条
+      add(torso, g.backpack, m.pack, 0, 0.33, 0.225);
+      add(torso, g.packRoll, m.pack, 0, 0.5, 0.205, 0, 0, Math.PI / 2);
+      add(torso, g.packPocket, m.pack, -0.155, 0.3, 0.21);
+      add(torso, g.packPocket, m.pack, 0.155, 0.3, 0.21);
+      add(torso, g.packBand, accent.patch, 0, 0.41, 0.292);
+      add(torso, g.shoulder, m.cloth, -0.22, 0.43, 0);
+      add(torso, g.shoulder, m.cloth, 0.22, 0.43, 0);
+
+      // ---- 头部（颈部关节，相对躯干 y=0.56 → 世界 1.62） ----
+      const head = new T.Group();
+      head.position.set(0, 0.56, 0);
+      torso.add(head);
+      add(head, g.neck, m.cloth, 0, -0.055, 0);
+      add(head, g.head, m.cloth, 0, 0.035, 0, 0, 0, 0, 0.93, 1.06, 1);
+      add(head, g.goggleBand, m.goggleFrame, 0, 0.045, 0, 0, 0, 0, 0.98, 1, 1.03);
+      add(head, g.lensBand, accent.lens, 0, 0.045, 0, 0, 0, 0, 0.985, 1, 1.035);
+      add(head, g.helmetDome, m.helmet, 0, 0.07, 0, 0, 0, 0, 0.98, 0.92, 1.08);
+      add(head, g.helmetBand, accent.band, 0, 0.085, 0, 0, 0, 0, 0.99, 1, 1.08);
+      add(head, g.nvgMount, m.rubber, 0, 0.158, -0.148);
+      add(head, g.rail, m.rubber, -0.136, 0.115, 0);
+      add(head, g.rail, m.rubber, 0.136, 0.115, 0);
+      add(head, g.earCup, m.rubber, -0.118, 0.03, 0.005, 0, 0, Math.PI / 2);
+      add(head, g.earCup, m.rubber, 0.118, 0.03, 0.005, 0, 0, Math.PI / 2);
+      add(head, g.micBoom, m.rubber, -0.07, -0.045, -0.095, 0.1, 0.55, 0);
+
+      // ---- 上臂关节（肩部 pivot；前臂/手由下面克隆的 viewmodel 提供） ----
+      const armR = new T.Group(), armL = new T.Group();
+      armR.position.set(0.22, 0.43, 0);
+      armL.position.set(-0.22, 0.43, 0);
+      torso.add(armR, armL);
+      const armMeshR = add(armR, g.upperArm, m.cloth, 0, -0.16, 0);
+      const elbowR = add(armR, g.elbow, m.cloth, 0, -0.32, 0);
+      const armMeshL = add(armL, g.upperArm, m.cloth, 0, -0.16, 0);
+      const elbowL = add(armL, g.elbow, m.cloth, 0, -0.32, 0);
+      const band = add(armL, g.armBand, accent.band, 0, -0.17, 0);
+
+      // ---- 持枪：克隆原版第一人称 viewmodel（PAC-9 枪模 + 战术手套 + 袖管） ----
+      const weapon = new T.Group();
+      torso.add(weapon);
+      let handRRef = null, handLRef = null, clonedVm = false;
+      const vmSrc = G.weapon && G.weapon.root;
+      if (vmSrc && vmSrc.isObject3D && typeof vmSrc.clone === 'function') {
+        try {
+          const clone = vmSrc.clone(true);
+          clone.position.set(0, 0, 0);
+          clone.quaternion.identity();
+          clone.scale.set(1, 1, 1);
+          clone.traverse((o) => {
+            o.layers.set(0); // 原版 viewmodel 在 layer 1（只给第一人称相机），第三人称要进 layer 0
+            if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; }
+          });
+          weapon.add(clone);
+          const grps = clone.children.filter((c) => c.isGroup);
+          if (grps.length >= 2) { handRRef = grps[grps.length - 2]; handLRef = grps[grps.length - 1]; }
+          clonedVm = true;
+        } catch (e) {
+          console.warn('[coop] viewmodel clone failed, fallback gun', e);
+        }
+      }
+      if (!clonedVm) {
+        // 兜底：原版 viewmodel 不可用时的简化枪 + 手套盒
+        add(weapon, g.receiver, m.metal, 0, 0, 0);
+        add(weapon, g.handguard, m.polymer, 0, 0.004, -0.29);
+        add(weapon, g.railTop, m.metal, 0, 0.048, -0.19);
+        add(weapon, g.barrel, m.metal, 0, 0.008, -0.52, Math.PI / 2, 0, 0);
+        add(weapon, g.muzzle, m.metal, 0, 0.008, -0.635, Math.PI / 2, 0, 0);
+        add(weapon, g.stock, m.polymer, 0, -0.012, 0.235);
+        add(weapon, g.buttPad, m.rubber, 0, -0.012, 0.365);
+        add(weapon, g.pistolGrip, m.polymer, 0, -0.085, 0.085, -0.28, 0, 0);
+        add(weapon, g.magazine, m.polymer, 0, -0.115, -0.045, -0.16, 0, 0);
+        add(weapon, g.triggerGuard, m.metal, 0, -0.06, 0.03);
+        add(weapon, g.sightBase, m.metal, 0, 0.066, -0.02);
+        add(weapon, g.sightBody, m.metal, 0, 0.1, -0.02);
+        add(weapon, g.sightGlass, accent.lens, 0, 0.102, -0.056);
+        add(weapon, g.foregrip, m.polymer, 0, -0.062, -0.26);
+        add(weapon, g.gloveBox, m.glove, 0, -0.1, 0.085);
+        add(weapon, g.gloveBox, m.glove, 0, -0.11, -0.26);
+      }
+      // 两只手袖口末端（相对枪本地坐标）：上臂骨骼的末端目标
+      const dirR = new T.Vector3(0.27, -0.44, 0.86).normalize();
+      const dirL = new T.Vector3(-0.5, -0.35, 0.79).normalize();
+      const endR = handRRef ? handRRef.position.clone().addScaledVector(dirR, 0.33) : new T.Vector3(0.09, -0.25, 0.37);
+      const endL = handLRef ? handLRef.position.clone().addScaledVector(dirL, 0.33) : new T.Vector3(-0.17, -0.23, 0.0);
+
+      // ---- 名牌 ----
+      const label = names.get(pid) || 'player';
+      const cv = document.createElement('canvas');
+      cv.width = 256; cv.height = 64;
+      const ctx = cv.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = 'rgba(8,14,20,0.6)';
+        ctx.fillRect(28, 8, 200, 48);
+        ctx.fillStyle = '#e8f4ff';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label.slice(0, 10), 128, 33);
+      }
+      const tex = new T.CanvasTexture(cv);
+      if ('colorSpace' in tex && T.SRGBColorSpace) tex.colorSpace = T.SRGBColorSpace;
+      const spr = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+      spr.position.set(0, 2.08, 0);
+      spr.scale.set(1.5, 0.375, 1);
+      group.add(spr);
+
+      group.visible = false;
+      G.scene.add(group);
+      peer.avatar = group;
+      peer.labelSprite = spr;
+      peer.bodyMat = accent.patch;
+      peer.avatarPos = new T.Vector3();
+      peer.parts = {
+        hips: hips, torso: torso, head: head, legL: legL, legR: legR,
+        armR: armR, armL: armL, armMeshR: armMeshR, armMeshL: armMeshL,
+        elbowR: elbowR, elbowL: elbowL, band: band, weapon: weapon,
+        endR: endR, endL: endL, hipsBaseY: AV_REST.hipsY,
+      };
+      peer.anim = {
+        speed: 0, walkT: 0, air: 0, airTarget: 0, groundY: null, airStart: 0, lastVy: 0,
+        landX: 0, landV: 0, crouch: 0, sprint: 0, ads: 0, gait: 0,
+        seed: (hash % 628) / 100, tickT: 0,
+      };
+      peer.downBlend = 0;
+      peer.animSeed = (hash % 628) / 100;
+      peer.walkT = 0;
+      peer.animSpeed = 0;
+      peer.lastTickT = 0;
+      return group;
+    } catch (e) {
+      console.error('[coop] ensureAvatar failed', e);
+      return null;
+    }
+  }
+
+  function dropPeer(pid) {
+    const peer = peers.get(pid);
+    if (!peer) return;
+    if (peer.avatar && peer.avatar.parent) {
+      try { peer.avatar.parent.remove(peer.avatar); } catch {}
+    }
+    peers.delete(pid);
+  }
+
+  function destroyAllAvatars() {
+    for (const pid of Array.from(peers.keys())) dropPeer(pid);
+    peers.clear();
+  }
+
+  // 远端位置：100ms 插值缓冲 + 最多 150ms 外推（F-M2-1）
+  function interpolatePeer(peer, now) {
+    const s = peer.samples;
+    if (!s.length) return null;
+    const target = now - TICK.interpDelayMs;
+    if (s.length === 1) return s[0];
+    const first = s[0], last = s[s.length - 1];
+    if (target <= first.rt) return first;
+    if (target >= last.rt) {
+      // 外推：用最近两帧速度，最多 150ms
+      const prev = s[s.length - 2];
+      const span = Math.max(16, last.rt - prev.rt);
+      const ext = clamp((target - last.rt) / span, 0, TICK.extrapMaxMs / span);
+      return {
+        rt: last.rt, p: [last.p[0] + (last.p[0] - prev.p[0]) * ext, last.p[1] + (last.p[1] - prev.p[1]) * ext, last.p[2] + (last.p[2] - prev.p[2]) * ext],
+        yw: last.yw + (last.yw - prev.yw) * ext, pt: last.pt, fl: last.fl,
+      };
+    }
+    for (let i = s.length - 1; i > 0; i--) {
+      const a = s[i - 1], b = s[i];
+      if (a.rt <= target && target <= b.rt) {
+        const t = (target - a.rt) / Math.max(1, b.rt - a.rt);
+        let dy = b.yw - a.yw;
+        while (dy > Math.PI) dy -= Math.PI * 2;
+        while (dy < -Math.PI) dy += Math.PI * 2;
+        return {
+          rt: target,
+          p: [a.p[0] + (b.p[0] - a.p[0]) * t, a.p[1] + (b.p[1] - a.p[1]) * t, a.p[2] + (b.p[2] - a.p[2]) * t],
+          yw: a.yw + dy * t, pt: a.pt + (b.pt - a.pt) * t, fl: b.fl,
+        };
+      }
+    }
+    return last;
+  }
+
+  function peerVisualPos(peer) {
+    if (!peer) return null;
+    if (peer.avatar && peer.avatar.visible) return [peer.avatar.position.x, peer.avatar.position.y, peer.avatar.position.z];
+    if (peer.lastPos) return peer.lastPos;
+    return null;
+  }
+
+  function tickAvatars(now) {
+    for (const peer of peers.values()) {
+      const avatar = peer.avatar;
+      if (!avatar) continue;
+      const st = interpolatePeer(peer, now);
+      if (!st || now - peer.lastSeen > 10000) { avatar.visible = false; continue; }
+      const parts = peer.parts, anim = peer.anim;
+      const T = G.THREE;
+      if (!parts || !anim || !T) continue;
+      const A = avatarAssets(T), tmp = A.tmp, poses = A.poses;
+      const down = !!(peer.down || peer.dead);
+      avatar.visible = true;
+      avatar.position.set(st.p[0], st.p[1], st.p[2]);
+      avatar.rotation.y = st.yw;
+
+      const dt = Math.min(0.1, Math.max(0.001, (now - (anim.tickT || now)) / 1000));
+      anim.tickT = now;
+
+      // ---- 采样速度 / 垂直速度 ----
+      let spd = 0, vy = 0;
+      const s = peer.samples;
+      if (s && s.length >= 2) {
+        const a = s[s.length - 2], b = s[s.length - 1];
+        const span = Math.max(16, b.rt - a.rt);
+        const hd = Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]);
+        if (hd > 0.008) spd = Math.min(8.5, hd / (span / 1000));
+        vy = (b.p[1] - a.p[1]) / (span / 1000);
+      }
+      anim.speed += (spd - anim.speed) * Math.min(1, dt * 10);
+      const asSpeed = anim.speed;
+
+      // ---- 垂直状态：离地 / 落地缓冲（远端只有位置采样，用高度差 + 垂直速度判定腾空）----
+      const py = st.p[1];
+      if (anim.groundY == null) anim.groundY = py;
+      if (!anim.airTarget) {
+        const above = py - anim.groundY;
+        if (!down && above > 0.055 && vy > 0.45) {
+          anim.airTarget = 1; anim.airStart = now; anim.lastVy = vy;
+        } else if (!down && above < -0.30) {
+          anim.groundY = py; // 被传送/瞬移
+        } else if (!down && vy < -2.4 && above < 0.06) {
+          anim.airTarget = 1; anim.airStart = now; // 走下高台开始坠落
+        } else {
+          anim.groundY += (py - anim.groundY) * Math.min(1, dt * 12); // 贴地：跟随楼梯/斜坡
+        }
+      } else {
+        const above = py - anim.groundY;
+        const settled = Math.abs(vy) < 0.5;
+        const hitGround = above <= 0.035 && vy < -0.25;
+        if (hitGround || (now - anim.airStart > 260 && settled) || down || now - anim.airStart > 2600) {
+          const vImpact = Math.min(vy, anim.lastVy || vy);
+          if (vImpact < -1.1) anim.landV = Math.max(-3.6, Math.min(-0.8, vImpact * 0.5));
+          anim.airTarget = 0;
+          anim.groundY = py;
+        }
+      }
+      const prevAir = anim.air;
+      anim.air += ((anim.airTarget ? 1 : 0) - anim.air) * Math.min(1, dt * 13);
+      anim.air = Math.max(0, Math.min(1, anim.air));
+      const air = anim.air;
+      // 刚落地那一下给一个缓冲冲击（即使速度采样丢了也保证有下蹲回弹）
+      if (prevAir > 0.35 && anim.airTarget === 0 && !anim._landed) {
+        anim.landV = Math.min(anim.landV, -1.3);
+        anim._landed = true;
+        setTimeout(() => { anim._landed = false; }, 350);
+      }
+      anim.lastVy = vy;
+      // 落地阻尼弹簧（负值 = 下蹲，随后回弹）
+      anim.landV += (-96 * anim.landX - 13.5 * anim.landV) * dt;
+      anim.landX = Math.max(-0.27, Math.min(0.06, anim.landX + anim.landV * dt));
+      const landAmt = Math.max(0, -anim.landX);
+
+      // ---- 状态旗标：蹲 / 疾跑 / 开镜 ----
+      const fl = st.fl || peer.fl || 0;
+      const tCrouch = down ? 0 : (fl & FLAG.CROUCH) ? 1 : 0;
+      const tSprint = down ? 0 : ((fl & FLAG.SPRINT) ? 1 : 0) * (asSpeed > 1.2 ? 1 : 0.35);
+      const tAds = down ? 0 : (fl & FLAG.ADS) ? 1 : 0;
+      anim.crouch += (tCrouch - anim.crouch) * Math.min(1, dt * 9);
+      anim.sprint += (tSprint - anim.sprint) * Math.min(1, dt * 7);
+      anim.ads += (tAds - anim.ads) * Math.min(1, dt * 12);
+      const crouch = anim.crouch, sprint = anim.sprint, ads = anim.ads;
+
+      // ---- 步态相位 ----
+      const gaitTarget = Math.min(1, asSpeed / 3.8);
+      anim.gait += (gaitTarget - anim.gait) * Math.min(1, dt * 8);
+      const gait = anim.gait;
+      if (gait > 0.02 && air < 0.5) anim.walkT += dt * (1.4 + asSpeed * 1.75);
+      const ph = anim.walkT;
+
+      peer.downBlend = (peer.downBlend || 0) + ((down ? 1 : 0) - (peer.downBlend || 0)) * Math.min(1, dt * 10);
+      const downBlend = peer.downBlend;
+      avatar.rotation.z = downBlend * 1.25;
+
+      // ---- 髋部：基础 - 蹲 - 落地缓冲 + 步态起伏；倒地整体下沉 ----
+      const crouchDrop = crouch * 0.27;
+      const bob = -0.024 * gait * (1 - Math.abs(Math.cos(ph)));
+      const hipsY = parts.hipsBaseY - crouchDrop + anim.landX + bob - air * 0.02 - downBlend * 0.30;
+      parts.hips.position.y = hipsY;
+      parts.hips.rotation.y = Math.sin(ph) * gait * 0.055 * (1 - downBlend);
+      parts.hips.rotation.z = -Math.sin(ph) * gait * 0.035 * (1 - downBlend);
+
+      // ---- 腿：两骨 IK（站姿/蹲/走跑/腾空收腿统一由脚目标驱动）----
+      const S = Math.min(0.46, 0.05 + asSpeed * 0.085) * gait;
+      const H = Math.min(0.26, 0.045 + asSpeed * 0.045) * gait;
+      const hipJY = hipsY + AV_REST.hipDrop;
+      const szL = -S * Math.sin(ph);
+      const liftL = H * Math.max(0, Math.cos(ph));
+      const szR = S * Math.sin(ph);
+      const liftR = H * Math.max(0, -Math.cos(ph));
+      // 腾空收腿：左腿屈膝前收、右腿后摆
+      let tyL = 0.10 + liftL, tzL = szL;
+      let tyR = 0.10 + liftR, tzR = szR;
+      if (air > 0.001) {
+        tyL += (hipJY - 0.40 - tyL) * air; tzL += (-0.25 - tzL) * air;
+        tyR += (hipJY - 0.60 - tyR) * air; tzR += (0.24 - tzR) * air;
+      }
+      avSolveLeg(parts.legL, hipJY, tyL, tzL, (liftL / Math.max(0.001, H)) * 0.22 * (1 - air) - air * 0.28);
+      avSolveLeg(parts.legR, hipJY, tyR, tzR, (liftR / Math.max(0.001, H)) * 0.22 * (1 - air) - air * 0.15);
+      if (downBlend > 0.01) {
+        const b = downBlend;
+        parts.legL.hip.rotation.x = parts.legL.hip.rotation.x * (1 - b) + (-0.42) * b;
+        parts.legL.knee.rotation.x = parts.legL.knee.rotation.x * (1 - b) + (-1.02) * b;
+        parts.legL.ankle.rotation.x = parts.legL.ankle.rotation.x * (1 - b) + (0.55) * b;
+        parts.legR.hip.rotation.x = parts.legR.hip.rotation.x * (1 - b) + (0.14) * b;
+        parts.legR.knee.rotation.x = parts.legR.knee.rotation.x * (1 - b) + (-0.50) * b;
+        parts.legR.ankle.rotation.x = parts.legR.ankle.rotation.x * (1 - b) + (0.30) * b;
+      }
+
+      // ---- 躯干 / 头部：前倾、扭腰、呼吸、抬头低头 ----
+      const breathe = Math.sin(now * 0.0017 + anim.seed) * 0.011;
+      const lean = (0.03 * gait + 0.09 * sprint + 0.13 * crouch + 0.08 * air + 1.15 * landAmt) * (1 - downBlend);
+      parts.torso.rotation.x = lean + breathe * 0.3 - downBlend * 0.05;
+      parts.torso.rotation.y = Math.sin(ph) * 0.14 * gait * (1 - downBlend) + downBlend * 0.15;
+      parts.torso.rotation.z = -Math.sin(ph) * 0.03 * gait * (1 - downBlend);
+      parts.torso.position.y = 0.08;
+      parts.head.rotation.x = Math.max(-0.55, Math.min(0.55, (st.pt || 0) * 0.45)) * (1 - downBlend) - lean * 0.55 + breathe * 0.4;
+      parts.head.rotation.y = -parts.torso.rotation.y * 0.7;
+      parts.head.rotation.z = downBlend * 0.2;
+
+      // ---- 持枪姿态：低姿 ⇄ 抵肩瞄准，疾跑压枪 / 腾空抬枪 / 行走起伏 ----
+      const wq = tmp.q1.copy(poses.qLow).slerp(poses.qAim, ads);
+      const extraPitch = (-0.11 * sprint * (1 - ads) + 0.10 * air * (1 - ads) + 0.03 * crouch) * (1 - downBlend);
+      if (Math.abs(extraPitch) > 0.0001) wq.multiply(tmp.q2.setFromAxisAngle(poses.axisX, extraPitch));
+      const wp = tmp.v1.copy(poses.pLow).lerp(poses.pAim, ads);
+      wp.y += Math.sin(ph * 2) * 0.011 * gait + 0.045 * air - 0.02 * crouch;
+      wp.x += Math.sin(ph) * 0.012 * gait;
+      wp.z += Math.sin(ph * 2 + 0.6) * 0.008 * gait;
+      if (downBlend > 0.001) {
+        wp.y -= downBlend * 0.26;
+        wp.x += downBlend * 0.05;
+        wq.slerp(tmp.q2.setFromAxisAngle(poses.axisX, 0.55), downBlend);
+      }
+      parts.weapon.position.copy(wp);
+      parts.weapon.quaternion.copy(wq);
+      parts.weapon.updateMatrix();
+
+      // ---- 上臂骨骼：肩 → 袖口末端（随持枪姿态实时更新） ----
+      const tR = tmp.v2.copy(parts.endR).applyMatrix4(parts.weapon.matrix);
+      const tL = tmp.v3.copy(parts.endL).applyMatrix4(parts.weapon.matrix);
+      avPlaceArm(parts.armR, parts.armMeshR, parts.elbowR, null, 0.22, 0.43, 0, tR.x, tR.y, tR.z, tmp);
+      avPlaceArm(parts.armL, parts.armMeshL, parts.elbowL, parts.band, -0.22, 0.43, 0, tL.x, tL.y, tL.z, tmp);
+
+      // LOD：远处隐藏名字牌（F-M2-3）
+      if (peer.labelSprite) {
+        let dist = 999;
+        const lp = G && G.player && G.player.pos;
+        if (lp) dist = Math.hypot(lp.x - avatar.position.x, lp.y - avatar.position.y, lp.z - avatar.position.z);
+        peer.labelSprite.visible = !peer.dead && dist < 38;
+      }
+    }
+  }

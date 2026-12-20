@@ -1,0 +1,3 @@
+Coop 压测：clients=4 hz=15 seconds=120 target=ws://127.0.0.1:9501/ws
+结果： {"clients":4,"hz":15,"seconds":120,"framesSent":6124,"rttSamples":6124,"frameLoss":0,"broadcastFrames":24496,"duplicateFrames":0,"avg":2.079,"p50":1.914,"p95":2.779,"p99":4.246,"max":50.875}
+[PASS] p99=4.246ms < 15ms，丢帧=0/6124

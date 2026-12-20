@@ -1,0 +1,96 @@
+{
+  "name": "typephp-skeleton/app",
+  "type": "project",
+  "description": "TypePhpSkeleton - TypePHP + Swoole AOT framework skeleton",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "php": ">=8.4",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*",
+    "typephp-skeleton-core/kernel": "^1.0",
+    "typephp-skeleton-core/config": "^1.0",
+    "typephp-skeleton-core/cache": "^1.0",
+    "typephp-skeleton-core/session": "^1.0",
+    "typephp-skeleton-core/validation": "^1.0",
+    "typephp-skeleton-core/event": "^1.0",
+    "typephp-skeleton-core/rate-limiter": "^1.0",
+    "typephp-skeleton-core/captcha": "^1.0",
+    "typephp-skeleton-core/cors": "^1.0",
+    "typephp-skeleton-core/http": "^1.0",
+    "typephp-skeleton-core/route": "^1.0",
+    "typephp-skeleton-core/log": "^1.0",
+    "typephp-skeleton-core/server": "^1.0",
+    "typephp-skeleton-core/database": "^1.0",
+    "typephp-skeleton-core/schema": "^1.0",
+    "typephp-skeleton-core/orm": "^1.0",
+    "typephp-skeleton-core/contracts": "^1.0",
+    "typephp-skeleton-core/redis": "^1.0",
+    "typephp-skeleton-core/jwt": "^1.0",
+    "typephp-skeleton-core/socket": "^1.0",
+    "typephp-skeleton-core/internal-api": "^1.0",
+    "typephp-skeleton-core/gateway": "^1.0",
+    "typephp-skeleton-core/push": "^1.0",
+    "typephp-skeleton-core/snowflake": "^1.0",
+    "typephp-skeleton-core/sensitive": "^1.0"
+  },
+  "require-dev": {
+    "friendsofphp/php-cs-fixer": "^3.64",
+    "phpunit/phpunit": "^11.5",
+    "swoole/typephp": "^0.10.1"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "vendor/typephp-skeleton-core/*",
+      "options": {
+        "symlink": false
+      }
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Support\\": "support/",
+      "Config\\": "config/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/",
+      "Tools\\Wire\\": "tools/wire/src/",
+      "TypePhpSkeleton\\Kernel\\Tests\\": "vendor/typephp-skeleton-core/kernel/tests/",
+      "TypePhpSkeleton\\Log\\Tests\\": "vendor/typephp-skeleton-core/log/tests/",
+      "TypePhpSkeleton\\Config\\Tests\\": "vendor/typephp-skeleton-core/config/tests/",
+      "TypePhpSkeleton\\Cors\\Tests\\": "vendor/typephp-skeleton-core/cors/tests/",
+      "TypePhpSkeleton\\Database\\Tests\\": "vendor/typephp-skeleton-core/database/tests/",
+      "TypePhpSkeleton\\Schema\\Tests\\": "vendor/typephp-skeleton-core/schema/tests/",
+      "TypePhpSkeleton\\Orm\\Tests\\": "vendor/typephp-skeleton-core/orm/tests/",
+      "TypePhpSkeleton\\Redis\\Tests\\": "vendor/typephp-skeleton-core/redis/tests/",
+      "TypePhpSkeleton\\Cache\\Tests\\": "vendor/typephp-skeleton-core/cache/tests/",
+      "TypePhpSkeleton\\Session\\Tests\\": "vendor/typephp-skeleton-core/session/tests/",
+      "TypePhpSkeleton\\Validation\\Tests\\": "vendor/typephp-skeleton-core/validation/tests/",
+      "TypePhpSkeleton\\Event\\Tests\\": "vendor/typephp-skeleton-core/event/tests/",
+      "TypePhpSkeleton\\RateLimiter\\Tests\\": "vendor/typephp-skeleton-core/rate-limiter/tests/",
+      "TypePhpSkeleton\\Captcha\\Tests\\": "vendor/typephp-skeleton-core/captcha/tests/",
+      "TypePhpSkeleton\\Jwt\\Tests\\": "vendor/typephp-skeleton-core/jwt/tests/",
+      "TypePhpSkeleton\\Socket\\Tests\\": "vendor/typephp-skeleton-core/socket/tests/",
+      "TypePhpSkeleton\\InternalApi\\Tests\\": "vendor/typephp-skeleton-core/internal-api/tests/",
+      "TypePhpSkeleton\\Gateway\\Tests\\": "vendor/typephp-skeleton-core/gateway/tests/",
+      "TypePhpSkeleton\\Push\\Tests\\": "vendor/typephp-skeleton-core/push/tests/",
+      "TypePhpSkeleton\\Snowflake\\Tests\\": "vendor/typephp-skeleton-core/snowflake/tests/",
+      "TypePhpSkeleton\\Sensitive\\Tests\\": "vendor/typephp-skeleton-core/sensitive/tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "cs": "php-cs-fixer fix",
+    "cs:check": "php-cs-fixer fix --dry-run --diff",
+    "selfcheck": "php tests/run.php"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

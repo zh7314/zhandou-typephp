@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         failOnWarning="true">
+    <testsuites>
+        <!-- 仓库级测试（app 层） -->
+        <testsuite name="app">
+            <directory suffix="Test.php">tests</directory>
+        </testsuite>
+        <!-- 第一方组件包各自测试（独立可跑，见 6.1）。包内出现 tests/ 后在此追加同构条目。 -->
+        <testsuite name="contracts">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/contracts/tests</directory>
+        </testsuite>
+        <testsuite name="database">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/database/tests</directory>
+        </testsuite>
+        <testsuite name="orm">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/orm/tests</directory>
+        </testsuite>
+        <testsuite name="schema">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/schema/tests</directory>
+        </testsuite>
+        <testsuite name="http">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/http/tests</directory>
+        </testsuite>
+        <testsuite name="server">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/server/tests</directory>
+        </testsuite>
+        <testsuite name="route">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/route/tests</directory>
+        </testsuite>
+        <testsuite name="kernel">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/kernel/tests</directory>
+        </testsuite>
+        <testsuite name="log">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/log/tests</directory>
+        </testsuite>
+        <testsuite name="config">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/config/tests</directory>
+        </testsuite>
+        <testsuite name="cors">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/cors/tests</directory>
+        </testsuite>
+        <testsuite name="redis">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/redis/tests</directory>
+        </testsuite>
+        <testsuite name="cache">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/cache/tests</directory>
+        </testsuite>
+        <testsuite name="session">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/session/tests</directory>
+        </testsuite>
+        <testsuite name="validation">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/validation/tests</directory>
+        </testsuite>
+        <testsuite name="event">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/event/tests</directory>
+        </testsuite>
+        <testsuite name="rate-limiter">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/rate-limiter/tests</directory>
+        </testsuite>
+        <testsuite name="captcha">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/captcha/tests</directory>
+        </testsuite>
+        <testsuite name="jwt">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/jwt/tests</directory>
+        </testsuite>
+        <testsuite name="socket">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/socket/tests</directory>
+        </testsuite>
+        <testsuite name="internal-api">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/internal-api/tests</directory>
+        </testsuite>
+        <testsuite name="gateway">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/gateway/tests</directory>
+        </testsuite>
+        <testsuite name="push">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/push/tests</directory>
+        </testsuite>
+        <testsuite name="snowflake">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/snowflake/tests</directory>
+        </testsuite>
+        <testsuite name="sensitive">
+            <directory suffix="Test.php">vendor/typephp-skeleton-core/sensitive/tests</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory suffix=".php">app</directory>
+            <directory suffix=".php">config</directory>
+            <directory suffix=".php">support</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/contracts/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/http/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/server/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/route/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/kernel/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/log/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/config/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/cors/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/database/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/orm/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/schema/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/redis/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/cache/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/session/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/validation/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/event/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/rate-limiter/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/captcha/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/jwt/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/socket/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/internal-api/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/gateway/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/push/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/snowflake/src</directory>
+            <directory suffix=".php">vendor/typephp-skeleton-core/sensitive/src</directory>
+        </include>
+    </source>
+</phpunit>

@@ -1,0 +1,954 @@
+=== TITLE screen=title ===
+[span.m-tag#] B4
+[span.#] 港务局破袭小组
+[span.m-dim#] 盐线码头 · 05:42
+[h1.m-word#] 盐线行动
+[p.m-premise#] 港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[button.btn m-only-narrow#] 操作说明
+[p.m-note#] 所有场景、机器与音效都由浏览器实时生成，不下载任何资源。
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[div.m-k#] 行动暂停中
+[h2.m-h#] 已暂停
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[div.m-k#] 突入队员倒下
+[h2.m-h#] 信号中断
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[div.m-k#] 4 号泊位 · 行动总结
+[h2.m-h#] 盐线已陷入黑暗
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] 视角
+[dd.#] 鼠标
+[dt.#] 开火
+[dd.#] 鼠标左键
+[dt.#] 瞄准
+[dd.#] 鼠标右键
+[dt.#] 装填
+[kbd.#] R
+[dt.#] 切断中继
+[dd.#] 按住
+[kbd.#] E
+[dt.#] 跳跃
+[kbd.#] 空格
+[dt.#] 疾跑
+[kbd.#] Shift
+[dt.#] 蹲下
+[dd.#] 或
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] 近战
+[kbd.#] F
+[dt.#] 暂停
+[dd.#] 或
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] 如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 转向， 开火。
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] 回车
+[h3.#] 触屏
+[dt.#] 移动
+[dd.#] 左拇指，任意位置
+[dt.#] 视角
+[dd.#] 拖动右侧区域
+[dt.#] 开火
+[dd.#] 按住开火并拖动跟枪
+[dt.#] 瞄准
+[dd.#] 瞄准开关切换
+[dt.#] 装填
+[dd.#] 装填
+[dt.#] 跳跃
+[dd.#] 跳
+[dt.#] 切断中继
+[dd.#] 在中继旁按住 使用
+[dt.#] 疾跑
+[dd.#] 摇杆推到最前
+[h3.#] 手柄
+[p.panel-note#] 摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。
+[b.#] 盐线码头 · 4 号泊位 · 05:42
+[span.#] 港务局破袭小组 — 单兵突入，无后援
+--- otherUi ---
+[b.card#] 西
+[b.num#] 285
+[b.num#] 300
+[b.ic#] 西北
+[b.num#] 330
+[b.num#] 345
+[b.card#] 北
+[b.num#] 015
+[b.num#] 030
+[b.ic#] 东北
+[b.num#] 060
+[b.num#] 075
+[b.card#] 东
+[b.num#] 105
+[b.num#] 120
+[b.ic#] 东南
+[b.num#] 150
+[b.num#] 165
+[b.card#] 南
+[b.num#] 195
+[b.num#] 210
+[b.ic#] 西南
+[b.num#] 240
+[b.num#] 255
+[b.card#] 西
+[b.num#] 285
+[b.num#] 300
+[b.ic#] 西北
+[b.num#] 330
+[b.num#] 345
+[b.card#] 北
+[b.num#] 015
+[b.num#] 030
+[b.ic#] 东北
+[b.num#] 060
+[b.num#] 075
+[b.card#] 东
+[div.h-heading#] 000
+[div.h-k#] 目标
+[span.#] 中继
+[b.#] 0/3
+[span.h-key#] E
+[div.h-k#] 生命
+[b.h-hp-n#] 100
+[b.h-ammo-n#] 30
+[span.h-ammo-r#] 120
+[span.comms-who#] 指挥部
+[span.#] 港务局破袭小组
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+shot -> ui_title.png
+
+=== SETTINGS PANEL ===
+[span.m-tag#] B4
+[span.#] 港务局破袭小组
+[span.m-dim#] 盐线码头 · 05:42
+[h1.m-word#] 盐线行动
+[p.m-premise#] 港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[button.btn m-only-narrow#] 操作说明
+[p.m-note#] 所有场景、机器与音效都由浏览器实时生成，不下载任何资源。
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[div.m-k#] 行动暂停中
+[h2.m-h#] 已暂停
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[div.m-k#] 突入队员倒下
+[h2.m-h#] 信号中断
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[div.m-k#] 4 号泊位 · 行动总结
+[h2.m-h#] 盐线已陷入黑暗
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] 视角
+[dd.#] 鼠标
+[dt.#] 开火
+[dd.#] 鼠标左键
+[dt.#] 瞄准
+[dd.#] 鼠标右键
+[dt.#] 装填
+[kbd.#] R
+[dt.#] 切断中继
+[dd.#] 按住
+[kbd.#] E
+[dt.#] 跳跃
+[kbd.#] 空格
+[dt.#] 疾跑
+[kbd.#] Shift
+[dt.#] 蹲下
+[dd.#] 或
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] 近战
+[kbd.#] F
+[dt.#] 暂停
+[dd.#] 或
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] 如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 转向， 开火。
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] 回车
+[h3.#] 触屏
+[dt.#] 移动
+[dd.#] 左拇指，任意位置
+[dt.#] 视角
+[dd.#] 拖动右侧区域
+[dt.#] 开火
+[dd.#] 按住开火并拖动跟枪
+[dt.#] 瞄准
+[dd.#] 瞄准开关切换
+[dt.#] 装填
+[dd.#] 装填
+[dt.#] 跳跃
+[dd.#] 跳
+[dt.#] 切断中继
+[dd.#] 在中继旁按住 使用
+[dt.#] 疾跑
+[dd.#] 摇杆推到最前
+[h3.#] 手柄
+[p.panel-note#] 摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。
+[b.#] 盐线码头 · 4 号泊位 · 05:42
+[span.#] 港务局破袭小组 — 单兵突入，无后援
+shot -> ui_settings.png
+
+=== CONTROLS TAB ===
+[span.m-tag#] B4
+[span.#] 港务局破袭小组
+[span.m-dim#] 盐线码头 · 05:42
+[h1.m-word#] 盐线行动
+[p.m-premise#] 港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[button.btn m-only-narrow#] 操作说明
+[p.m-note#] 所有场景、机器与音效都由浏览器实时生成，不下载任何资源。
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[div.m-k#] 行动暂停中
+[h2.m-h#] 已暂停
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[div.m-k#] 突入队员倒下
+[h2.m-h#] 信号中断
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[div.m-k#] 4 号泊位 · 行动总结
+[h2.m-h#] 盐线已陷入黑暗
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] 视角
+[dd.#] 鼠标
+[dt.#] 开火
+[dd.#] 鼠标左键
+[dt.#] 瞄准
+[dd.#] 鼠标右键
+[dt.#] 装填
+[kbd.#] R
+[dt.#] 切断中继
+[dd.#] 按住
+[kbd.#] E
+[dt.#] 跳跃
+[kbd.#] 空格
+[dt.#] 疾跑
+[kbd.#] Shift
+[dt.#] 蹲下
+[dd.#] 或
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] 近战
+[kbd.#] F
+[dt.#] 暂停
+[dd.#] 或
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] 如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 转向， 开火。
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] 回车
+[h3.#] 触屏
+[dt.#] 移动
+[dd.#] 左拇指，任意位置
+[dt.#] 视角
+[dd.#] 拖动右侧区域
+[dt.#] 开火
+[dd.#] 按住开火并拖动跟枪
+[dt.#] 瞄准
+[dd.#] 瞄准开关切换
+[dt.#] 装填
+[dd.#] 装填
+[dt.#] 跳跃
+[dd.#] 跳
+[dt.#] 切断中继
+[dd.#] 在中继旁按住 使用
+[dt.#] 疾跑
+[dd.#] 摇杆推到最前
+[h3.#] 手柄
+[p.panel-note#] 摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。
+[b.#] 盐线码头 · 4 号泊位 · 05:42
+[span.#] 港务局破袭小组 — 单兵突入，无后援
+
+=== IN GAME HUD (screen=none) ===
+--- menu ---
+[span.m-tag#] B4
+[span.#] 港务局破袭小组
+[span.m-dim#] 盐线码头 · 05:42
+[h1.m-word#] 盐线行动
+[p.m-premise#] 港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[button.btn m-only-narrow#] 操作说明
+[p.m-note#] 所有场景、机器与音效都由浏览器实时生成，不下载任何资源。
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[div.m-k#] 行动暂停中
+[h2.m-h#] 已暂停
+[p.m-line#] 点击画面以捕获鼠标
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[div.m-k#] 突入队员倒下
+[h2.m-h#] 信号中断
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[div.m-k#] 4 号泊位 · 行动总结
+[h2.m-h#] 盐线已陷入黑暗
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] 视角
+[dd.#] 鼠标
+[dt.#] 开火
+[dd.#] 鼠标左键
+[dt.#] 瞄准
+[dd.#] 鼠标右键
+[dt.#] 装填
+[kbd.#] R
+[dt.#] 切断中继
+[dd.#] 按住
+[kbd.#] E
+[dt.#] 跳跃
+[kbd.#] 空格
+[dt.#] 疾跑
+[kbd.#] Shift
+[dt.#] 蹲下
+[dd.#] 或
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] 近战
+[kbd.#] F
+[dt.#] 暂停
+[dd.#] 或
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] 如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 转向， 开火。
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] 回车
+[h3.#] 触屏
+[dt.#] 移动
+[dd.#] 左拇指，任意位置
+[dt.#] 视角
+[dd.#] 拖动右侧区域
+[dt.#] 开火
+[dd.#] 按住开火并拖动跟枪
+[dt.#] 瞄准
+[dd.#] 瞄准开关切换
+[dt.#] 装填
+[dd.#] 装填
+[dt.#] 跳跃
+[dd.#] 跳
+[dt.#] 切断中继
+[dd.#] 在中继旁按住 使用
+[dt.#] 疾跑
+[dd.#] 摇杆推到最前
+[h3.#] 手柄
+[p.panel-note#] 摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。
+[b.#] 盐线码头 · 4 号泊位 · 05:42
+[span.#] 港务局破袭小组 — 单兵突入，无后援
+--- otherUi ---
+[b.#] A
+[span.#] 34m
+[b.#] B
+[span.#] 39m
+[b.#] C
+[span.#] 55m
+[b.card#] 西
+[b.num#] 285
+[b.num#] 300
+[b.ic#] 西北
+[b.num#] 330
+[b.num#] 345
+[b.card#] 北
+[b.num#] 015
+[b.num#] 030
+[b.ic#] 东北
+[b.num#] 060
+[b.num#] 075
+[b.card#] 东
+[b.num#] 105
+[b.num#] 120
+[b.ic#] 东南
+[b.num#] 150
+[b.num#] 165
+[b.card#] 南
+[b.num#] 195
+[b.num#] 210
+[b.ic#] 西南
+[b.num#] 240
+[b.num#] 255
+[b.card#] 西
+[b.num#] 285
+[b.num#] 300
+[b.ic#] 西北
+[b.num#] 330
+[b.num#] 345
+[b.card#] 北
+[b.num#] 015
+[b.num#] 030
+[b.ic#] 东北
+[b.num#] 060
+[b.num#] 075
+[b.card#] 东
+[b.#] A
+[span.#] 34m
+[b.#] B
+[span.#] 39m
+[b.#] C
+[span.#] 55m
+[div.h-heading#] 090
+[div.h-k#] 目标
+[div.h-obj-t#] 切断三
+[span.#] 中继
+[b.#] 0/3
+[span.h-key#] E
+[div.h-msg on#] 点击画面以捕获鼠标
+[div.h-k#] 生命
+[b.h-hp-n#] 100
+[b.h-ammo-n#] 30
+[span.h-ammo-r#] 150
+[div.h-wname#] PAC-9 Longshore
+[span.comms-who#] 指挥部
+[span.#] 港务局破袭小组
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+shot -> ui_hud.png
+
+=== AFTER ESC (screen=none, state=playing) ===
+[span.m-tag#] B4
+[span.#] 港务局破袭小组
+[span.m-dim#] 盐线码头 · 05:42
+[h1.m-word#] 盐线行动
+[p.m-premise#] 港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。
+[button.btn primary#] 开始行动
+[button.btn#] 设置
+[button.btn m-only-narrow#] 操作说明
+[p.m-note#] 所有场景、机器与音效都由浏览器实时生成，不下载任何资源。
+[span.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[span.#] 视角
+[kbd.#] 鼠标
+[span.#] 开火
+[kbd.#] 左键
+[span.#] 瞄准
+[kbd.#] 右键
+[span.#] 装填
+[kbd.#] R
+[span.#] 切断中继
+[kbd.#] E
+[span.#] 跳跃
+[kbd.#] 空格
+[span.#] 疾跑
+[kbd.#] Shift
+[span.#] 蹲下
+[kbd.#] C
+[span.#] 暂停
+[kbd.#] Esc
+[em.#] 触屏
+[span.#] 左拇指移动
+[span.#] 右拇指转视角
+[span.#] 屏幕上：开火 · 瞄准 · 装填 · 跳跃
+[div.m-k#] 行动暂停中
+[h2.m-h#] 已暂停
+[p.m-line#] 无法捕获鼠标 — 移动鼠标即可转视角，贴边可继续转向 · 点击开火 · 方向键或 IJKL 也能转向
+[button.btn primary#] 继续
+[button.btn#] 设置
+[button.btn#] 操作说明
+[button.btn#] 重新开始任务
+[div.m-k#] 突入队员倒下
+[h2.m-h#] 信号中断
+[dt.#] 存活时间
+[dd.#] 00:00
+[dt.#] 已切断中继
+[dd.#] 0/3
+[button.btn primary#] 重试
+[div.m-k#] 4 号泊位 · 行动总结
+[h2.m-h#] 盐线已陷入黑暗
+[span.#] 评级
+[b.#] 干净利落
+[dt.#] 用时
+[dd.#] 00:00
+[dt.#] 命中率
+[dd.#] 0%
+[dt.#] 击毁机器
+[dd.#] 0
+[dt.#] 重试次数
+[dd.#] 0
+[button.btn primary#] 再次部署
+[button.tab#] 设置
+[button.tab#] 操作说明
+[button.btn small#] 关闭
+[label.#l-q] 画质
+[button.#] 低
+[button.#] 中
+[button.#] 高
+[button.#] 极致
+[label.#] 鼠标灵敏度
+[output.#] 1.00×
+[label.#l-inv] 反转 Y 轴
+[span.#] 关
+[label.#] 主音量
+[output.#] 80%
+[label.#] 视野范围
+[output.#] 74°
+[label.#l-fs] 显示
+[span.#fs-t] 进入全屏
+[p.panel-note#] 已为该设备自动选择画质（低）。若帧率吃力可手动调低。
+[h3.#] 键盘 · 鼠标
+[dt.#] 移动
+[kbd.#] W
+[kbd.#] A
+[kbd.#] S
+[kbd.#] D
+[dt.#] 视角
+[dd.#] 鼠标
+[dt.#] 开火
+[dd.#] 鼠标左键
+[dt.#] 瞄准
+[dd.#] 鼠标右键
+[dt.#] 装填
+[kbd.#] R
+[dt.#] 切断中继
+[dd.#] 按住
+[kbd.#] E
+[dt.#] 跳跃
+[kbd.#] 空格
+[dt.#] 疾跑
+[kbd.#] Shift
+[dt.#] 蹲下
+[dd.#] 或
+[kbd.#] C
+[kbd.#] Ctrl
+[dt.#] 近战
+[kbd.#] F
+[dt.#] 暂停
+[dd.#] 或
+[kbd.#] Esc
+[kbd.#] P
+[p.panel-note#] 如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 转向， 开火。
+[kbd.#] I
+[kbd.#] J
+[kbd.#] K
+[kbd.#] L
+[kbd.#] 回车
+[h3.#] 触屏
+[dt.#] 移动
+[dd.#] 左拇指，任意位置
+[dt.#] 视角
+[dd.#] 拖动右侧区域
+[dt.#] 开火
+[dd.#] 按住开火并拖动跟枪
+[dt.#] 瞄准
+[dd.#] 瞄准开关切换
+[dt.#] 装填
+[dd.#] 装填
+[dt.#] 跳跃
+[dd.#] 跳
+[dt.#] 切断中继
+[dd.#] 在中继旁按住 使用
+[dt.#] 疾跑
+[dd.#] 摇杆推到最前
+[h3.#] 手柄
+[p.panel-note#] 摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。
+[b.#] 盐线码头 · 4 号泊位 · 05:42
+[span.#] 港务局破袭小组 — 单兵突入，无后援
+shot -> ui_paused.png
+errors: (无)

@@ -1,0 +1,1291 @@
+ Image typephp:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 711B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 19.79kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/phpswoole/swoole:6.3-php8.4
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 615B done
+#4 DONE 0.0s
+
+#5 [toolchain 1/8] FROM docker.io/phpswoole/swoole:6.3-php8.4@sha256:880cb3e53f0601d6f1e9d3433b6ee58dfb85fc1e01ed3a6a02ebd11e6e9a933a
+#5 resolve docker.io/phpswoole/swoole:6.3-php8.4@sha256:880cb3e53f0601d6f1e9d3433b6ee58dfb85fc1e01ed3a6a02ebd11e6e9a933a 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 50.96MB 3.5s done
+#6 DONE 3.6s
+
+#7 [toolchain 8/8] RUN chmod +x /usr/local/bin/typephp-toolchain-entrypoint
+#7 CACHED
+
+#8 [toolchain 3/8] RUN set -eux;     docker-php-source extract;     docker-php-ext-install -j"$(nproc)" pcntl;     docker-php-source delete;     php -r 'exit(function_exists("pcntl_signal") ? 0 : 1);'
+#8 CACHED
+
+#9 [toolchain 7/8] COPY docker/scripts/toolchain-entrypoint.sh /usr/local/bin/typephp-toolchain-entrypoint
+#9 CACHED
+
+#10 [toolchain 5/8] RUN set -eux;     cp -a "/tmp/phpx-src/vendor/swoole/phpx" "/opt/phpx";     jobs="$(nproc)";     [ "${jobs}" -le 8 ] || jobs=8;     cmake -S "/opt/phpx" -B "/opt/phpx/build"         -DCMAKE_BUILD_TYPE=Release         -DBUILD_TESTS=OFF         -Dphp_dir="/usr/local";     cmake --build "/opt/phpx/build" --parallel "${jobs}" --target phpx;     test -f "/opt/phpx/lib/libphpx.so";     test -d "/opt/phpx/include";     test -d "/opt/phpx/src";     ver="$(composer show --working-dir="/tmp/phpx-src" swoole/phpx | awk '/^versions/{print $NF}')";     printf '%s\n' "${ver#v}" > "/opt/phpx/.phpx-version";     rm -rf "/opt/phpx/build" "/tmp/phpx-src" /root/.composer;     cat "/opt/phpx/.phpx-version"
+#10 CACHED
+
+#11 [toolchain 4/8] RUN set -eux;     mkdir -p "/tmp/phpx-src";     composer require --working-dir="/tmp/phpx-src"         --no-interaction --no-progress "swoole/phpx:~2.9.8";     test -f "/tmp/phpx-src/vendor/swoole/phpx/CMakeLists.txt";     composer show --working-dir="/tmp/phpx-src" swoole/phpx | head -4
+#11 CACHED
+
+#12 [toolchain 6/8] WORKDIR /src
+#12 CACHED
+
+#13 [toolchain 2/8] RUN --mount=type=cache,target=/var/lib/apt/lists,sharing=locked     --mount=type=cache,target=/var/cache/apt,sharing=locked     set -eux;     apt-get update;     apt-get install -y --no-install-recommends         cmake build-essential pkg-config libgmp-dev libmpfr-dev;     cmake --version | head -1
+#13 CACHED
+
+#14 [builder 1/5] WORKDIR /src
+#14 CACHED
+
+#15 [builder 2/5] COPY . .
+#15 DONE 0.9s
+
+#16 [builder 3/5] RUN --mount=type=cache,target=/tmp/composer-cache     if [ -f composer.json ]; then         COMPOSER_CACHE_DIR=/tmp/composer-cache composer install --prefer-dist;     else         echo "no composer.json, skip composer install";     fi
+#16 0.491 Installing dependencies from lock file (including require-dev)
+#16 0.492 Verifying lock file contents can be installed on current platform.
+#16 1.903 Nothing to install, update or remove
+#16 1.908 Generating optimized autoload files
+#16 2.407     Skipped installation of bin bin/tpc for package swoole/typephp: file not found in package
+#16 2.407 3 packages you are using are looking for funding.
+#16 2.407 Use the `composer fund` command to find out more!
+#16 DONE 2.4s
+
+#17 [builder 4/5] RUN set -eux;     test -f vendor/bin/tpc.php || {         echo "vendor/bin/tpc.php 不存在：项目需要在 require-dev 里装 swoole/typephp" >&2;         echo "  composer require --dev swoole/typephp:^0.10" >&2;         exit 1;     };     want="$(composer show swoole/phpx 2>/dev/null | awk '/^versions/{print $NF}' | sed 's/^v//' || true)";     have="$(sed 's/^v//' "/opt/phpx/.phpx-version" 2>/dev/null || true)";     echo "phpx: 项目 vendor=${want:-?} 镜像 libphpx=${have:-?}";     if [ -z "${want}" ] || [ -z "${have}" ] || [ "${want}" != "${have}" ]; then         echo "phpx 版本不一致或不明确：把 Dockerfile 的 PHPX_VERSION 改成 ${want:-项目 vendor 里的版本} 后重建 toolchain" >&2;         exit 1;     fi;     php vendor/bin/tpc.php --version
+#17 0.282 + test -f vendor/bin/tpc.php
+#17 0.282 + composer show swoole/phpx
+#17 0.283 + awk /^versions/{print $NF}
+#17 0.283 + sed s/^v//
+#17 0.412 + want=2.9.8
+#17 0.412 + sed s/^v// /opt/phpx/.phpx-version
+#17 0.416 + have=2.9.8
+#17 0.416 + echo phpx: 项目 vendor=2.9.8 镜像 libphpx=2.9.8
+#17 0.416 + [ -z 2.9.8 ]
+#17 0.416 + [ -z 2.9.8 ]
+#17 0.416 + [ 2.9.8 != 2.9.8 ]
+#17 0.416 + php vendor/bin/tpc.php --version
+#17 0.416 phpx: 项目 vendor=2.9.8 镜像 libphpx=2.9.8
+#17 0.512 TypePHP Compiler (AOT) v0.10.0
+#17 DONE 0.5s
+
+#18 [builder 5/5] RUN --mount=type=cache,target=/src/build     set -eux;     test -e "project.yml" || {         echo "编译入口不存在: project.yml" >&2;         exit 1;     };     mkdir -p /out;     php vendor/bin/tpc.php "project.yml" -O2 --no-progress -o "/out/typephp-app";     test -x "/out/typephp-app";     strip --strip-unneeded "/out/typephp-app";     out="$( "/out/typephp-app" 2>&1 )" || {         echo "产物编译成功但启动失败：" >&2;         echo "${out}" >&2;         exit 1;     };     echo "${out}" | head -3;     echo "${out}" | grep -q 'commands: serve' || {         echo "产物启动输出不符合预期（无参应打印 help）" >&2;         exit 1;     };     ls -l "/out/typephp-app"
+#18 0.234 + test -e project.yml
+#18 0.234 + mkdir -p /out
+#18 0.238 + php vendor/bin/tpc.php project.yml -O2 --no-progress -o /out/typephp-app
+#18 0.356 Initialized platform/backend: Linux + GCC (g++)
+#18 0.405 prepare: vendor/typephp-skeleton-core/cache/src/ArrayStore.php
+#18 0.412 prepare: vendor/typephp-skeleton-core/cache/src/Cache.php
+#18 0.415 prepare: vendor/typephp-skeleton-core/cache/src/Exception/CacheException.php
+#18 0.416 prepare: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheKey.php
+#18 0.417 prepare: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheValue.php
+#18 0.418 prepare: vendor/typephp-skeleton-core/cache/src/FileStore.php
+#18 0.424 prepare: vendor/typephp-skeleton-core/cache/src/RedisStore.php
+#18 0.428 prepare: vendor/typephp-skeleton-core/cache/src/Store.php
+#18 0.433 prepare: vendor/typephp-skeleton-core/captcha/src/Captcha.php
+#18 0.440 prepare: vendor/typephp-skeleton-core/captcha/src/CaptchaChallenge.php
+#18 0.443 prepare: vendor/typephp-skeleton-core/captcha/src/CaptchaVerdict.php
+#18 0.445 prepare: vendor/typephp-skeleton-core/captcha/src/Exception/CaptchaException.php
+#18 0.445 prepare: vendor/typephp-skeleton-core/captcha/src/Glyphs.php
+#18 0.448 prepare: vendor/typephp-skeleton-core/captcha/src/SvgRenderer.php
+#18 0.455 prepare: vendor/typephp-skeleton-core/config/src/EnvOverride.php
+#18 0.458 prepare: vendor/typephp-skeleton-core/config/src/Registry.php
+#18 0.467 prepare: vendor/typephp-skeleton-core/config/src/Repository.php
+#18 0.471 prepare: vendor/typephp-skeleton-core/contracts/src/CacheInterface.php
+#18 0.473 prepare: vendor/typephp-skeleton-core/contracts/src/ConnectionInterface.php
+#18 0.474 prepare: vendor/typephp-skeleton-core/contracts/src/EventDispatcherInterface.php
+#18 0.475 prepare: vendor/typephp-skeleton-core/contracts/src/EventListenerInterface.php
+#18 0.475 prepare: vendor/typephp-skeleton-core/contracts/src/HttpHandlerInterface.php
+#18 0.476 prepare: vendor/typephp-skeleton-core/contracts/src/LoggerInterface.php
+#18 0.478 prepare: vendor/typephp-skeleton-core/contracts/src/MiddlewareInterface.php
+#18 0.479 prepare: vendor/typephp-skeleton-core/contracts/src/Request.php
+#18 0.486 prepare: vendor/typephp-skeleton-core/contracts/src/RequestBodyProviderInterface.php
+#18 0.487 prepare: vendor/typephp-skeleton-core/contracts/src/Response.php
+#18 0.491 prepare: vendor/typephp-skeleton-core/contracts/src/SessionHandlerInterface.php
+#18 0.492 prepare: vendor/typephp-skeleton-core/contracts/src/SocketConnectionInterface.php
+#18 0.493 prepare: vendor/typephp-skeleton-core/contracts/src/SocketHandlerInterface.php
+#18 0.494 prepare: vendor/typephp-skeleton-core/contracts/src/SocketSessionInterface.php
+#18 0.494 prepare: vendor/typephp-skeleton-core/contracts/src/TcpHandlerInterface.php
+#18 0.495 prepare: vendor/typephp-skeleton-core/contracts/src/UploadedFileInterface.php
+#18 0.497 prepare: vendor/typephp-skeleton-core/contracts/src/WebSocketHandlerInterface.php
+#18 0.498 prepare: vendor/typephp-skeleton-core/cors/src/CorsMiddleware.php
+#18 0.501 prepare: vendor/typephp-skeleton-core/cors/src/CorsPolicy.php
+#18 0.508 prepare: vendor/typephp-skeleton-core/database/src/ConnectionFactory.php
+#18 0.511 prepare: vendor/typephp-skeleton-core/database/src/ConnectionPool.php
+#18 0.522 prepare: vendor/typephp-skeleton-core/database/src/DB.php
+#18 0.529 prepare: vendor/typephp-skeleton-core/database/src/PoolTimeoutException.php
+#18 0.530 prepare: vendor/typephp-skeleton-core/database/src/QueryLogger.php
+#18 0.534 prepare: vendor/typephp-skeleton-core/event/src/Dispatcher.php
+#18 0.538 prepare: vendor/typephp-skeleton-core/event/src/Event.php
+#18 0.539 prepare: vendor/typephp-skeleton-core/event/src/Exception/InvalidListener.php
+#18 0.540 prepare: vendor/typephp-skeleton-core/gateway/src/GatewayMetrics.php
+#18 0.542 prepare: vendor/typephp-skeleton-core/gateway/src/GatewayServer.php
+#18 0.545 prepare: vendor/typephp-skeleton-core/gateway/src/GatewayWorker.php
+#18 0.562 prepare: vendor/typephp-skeleton-core/gateway/src/NodeRegistry.php
+#18 0.566 prepare: vendor/typephp-skeleton-core/gateway/src/PresenceStore.php
+#18 0.568 prepare: vendor/typephp-skeleton-core/gateway/src/PushConsumer.php
+#18 0.573 prepare: vendor/typephp-skeleton-core/gateway/src/RateLimiter.php
+#18 0.575 prepare: vendor/typephp-skeleton-core/gateway/src/Session.php
+#18 0.577 prepare: vendor/typephp-skeleton-core/gateway/src/SocketConnection.php
+#18 0.581 prepare: vendor/typephp-skeleton-core/http/src/MimeTypes.php
+#18 0.584 prepare: vendor/typephp-skeleton-core/http/src/SwooleRequestAdapter.php
+#18 0.588 prepare: vendor/typephp-skeleton-core/http/src/SwooleRequestBody.php
+#18 0.589 prepare: vendor/typephp-skeleton-core/http/src/SwooleResponseWriter.php
+#18 0.593 prepare: vendor/typephp-skeleton-core/http/src/UploadedFile.php
+#18 0.596 prepare: vendor/typephp-skeleton-core/internal-api/src/InternalClient.php
+#18 0.602 prepare: vendor/typephp-skeleton-core/internal-api/src/InternalTokenMiddleware.php
+#18 0.603 prepare: vendor/typephp-skeleton-core/jwt/src/Jwt.php
+#18 0.608 prepare: vendor/typephp-skeleton-core/jwt/src/JwtException.php
+#18 0.609 prepare: vendor/typephp-skeleton-core/kernel/src/App.php
+#18 0.614 prepare: vendor/typephp-skeleton-core/kernel/src/ControllerCore.php
+#18 0.615 prepare: vendor/typephp-skeleton-core/kernel/src/ControllerInvoker.php
+#18 0.619 prepare: vendor/typephp-skeleton-core/kernel/src/ExceptionHandler.php
+#18 0.622 prepare: vendor/typephp-skeleton-core/kernel/src/Kernel.php
+#18 0.626 prepare: vendor/typephp-skeleton-core/kernel/src/MiddlewareChain.php
+#18 0.628 prepare: vendor/typephp-skeleton-core/kernel/src/MiddlewareResolver.php
+#18 0.629 prepare: vendor/typephp-skeleton-core/kernel/src/NextHandler.php
+#18 0.630 prepare: vendor/typephp-skeleton-core/kernel/src/ResponseNormalizer.php
+#18 0.632 prepare: vendor/typephp-skeleton-core/kernel/src/Router.php
+#18 0.636 prepare: vendor/typephp-skeleton-core/kernel/src/RouterHandler.php
+#18 0.637 prepare: vendor/typephp-skeleton-core/kernel/src/RoutingCore.php
+#18 0.638 prepare: vendor/typephp-skeleton-core/kernel/src/StaticFile.php
+#18 0.643 prepare: vendor/typephp-skeleton-core/kernel/src/UnsupportedParameterException.php
+#18 0.644 prepare: vendor/typephp-skeleton-core/log/src/AbstractHandler.php
+#18 0.646 prepare: vendor/typephp-skeleton-core/log/src/ContextNormalizer.php
+#18 0.649 prepare: vendor/typephp-skeleton-core/log/src/CoroutineLock.php
+#18 0.651 prepare: vendor/typephp-skeleton-core/log/src/FileHandler.php
+#18 0.654 prepare: vendor/typephp-skeleton-core/log/src/FormatterInterface.php
+#18 0.655 prepare: vendor/typephp-skeleton-core/log/src/HandlerInterface.php
+#18 0.656 prepare: vendor/typephp-skeleton-core/log/src/JsonFormatter.php
+#18 0.658 prepare: vendor/typephp-skeleton-core/log/src/Level.php
+#18 0.659 prepare: vendor/typephp-skeleton-core/log/src/LineFormatter.php
+#18 0.661 prepare: vendor/typephp-skeleton-core/log/src/Logger.php
+#18 0.665 prepare: vendor/typephp-skeleton-core/log/src/LoggerFactory.php
+#18 0.667 prepare: vendor/typephp-skeleton-core/log/src/Record.php
+#18 0.669 prepare: vendor/typephp-skeleton-core/log/src/StreamHandler.php
+#18 0.671 prepare: vendor/typephp-skeleton-core/orm/src/Exception/ModelNotFoundException.php
+#18 0.671 prepare: vendor/typephp-skeleton-core/orm/src/Model.php
+#18 0.679 prepare: vendor/typephp-skeleton-core/orm/src/Paginator.php
+#18 0.681 prepare: vendor/typephp-skeleton-core/orm/src/Query/Builder.php
+#18 0.704 prepare: vendor/typephp-skeleton-core/orm/src/Query/Compiled.php
+#18 0.705 prepare: vendor/typephp-skeleton-core/orm/src/Query/Identifier.php
+#18 0.707 prepare: vendor/typephp-skeleton-core/orm/src/Relations/BelongsTo.php
+#18 0.709 prepare: vendor/typephp-skeleton-core/orm/src/Relations/BelongsToMany.php
+#18 0.712 prepare: vendor/typephp-skeleton-core/orm/src/Relations/HasMany.php
+#18 0.714 prepare: vendor/typephp-skeleton-core/orm/src/Relations/HasOne.php
+#18 0.717 prepare: vendor/typephp-skeleton-core/orm/src/Relations/Relation.php
+#18 0.718 prepare: vendor/typephp-skeleton-core/push/src/OfflineQueue.php
+#18 0.722 prepare: vendor/typephp-skeleton-core/push/src/PushClient.php
+#18 0.725 prepare: vendor/typephp-skeleton-core/rate-limiter/src/InProcessStore.php
+#18 0.727 prepare: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitResult.php
+#18 0.728 prepare: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitStoreInterface.php
+#18 0.729 prepare: vendor/typephp-skeleton-core/rate-limiter/src/RateLimiter.php
+#18 0.731 prepare: vendor/typephp-skeleton-core/rate-limiter/src/RedisStore.php
+#18 0.733 prepare: vendor/typephp-skeleton-core/redis/src/Exception/IncompleteReply.php
+#18 0.734 prepare: vendor/typephp-skeleton-core/redis/src/Exception/RedisException.php
+#18 0.734 prepare: vendor/typephp-skeleton-core/redis/src/Exception/RedisPoolTimeoutException.php
+#18 0.735 prepare: vendor/typephp-skeleton-core/redis/src/Redis.php
+#18 0.743 prepare: vendor/typephp-skeleton-core/redis/src/RedisConnection.php
+#18 0.749 prepare: vendor/typephp-skeleton-core/redis/src/RedisPool.php
+#18 0.758 prepare: vendor/typephp-skeleton-core/redis/src/RedisSubscriber.php
+#18 0.763 prepare: vendor/typephp-skeleton-core/redis/src/Resp.php
+#18 0.764 prepare: vendor/typephp-skeleton-core/redis/src/RespError.php
+#18 0.764 prepare: vendor/typephp-skeleton-core/redis/src/RespReader.php
+#18 0.768 prepare: vendor/typephp-skeleton-core/route/src/DispatchResult.php
+#18 0.769 prepare: vendor/typephp-skeleton-core/route/src/Dispatcher.php
+#18 0.774 prepare: vendor/typephp-skeleton-core/route/src/MissingRouteParameterException.php
+#18 0.775 prepare: vendor/typephp-skeleton-core/route/src/Route.php
+#18 0.777 prepare: vendor/typephp-skeleton-core/route/src/RouteCollector.php
+#18 0.789 prepare: vendor/typephp-skeleton-core/route/src/RouteCompiler.php
+#18 0.792 prepare: vendor/typephp-skeleton-core/route/src/RouteNotFoundException.php
+#18 0.792 prepare: vendor/typephp-skeleton-core/route/src/UrlGenerator.php
+#18 0.797 prepare: vendor/typephp-skeleton-core/schema/src/SchemaReader.php
+#18 0.809 prepare: vendor/typephp-skeleton-core/schema/src/ServerVersion.php
+#18 0.813 prepare: vendor/typephp-skeleton-core/sensitive/src/SensitiveFilter.php
+#18 0.816 prepare: vendor/typephp-skeleton-core/server/src/Connection/ConnectionRegistry.php
+#18 0.828 prepare: vendor/typephp-skeleton-core/server/src/Connection/RegistryHolder.php
+#18 0.832 prepare: vendor/typephp-skeleton-core/server/src/Connection/SseConnection.php
+#18 0.835 prepare: vendor/typephp-skeleton-core/server/src/Connection/SwooleWebSocketConnection.php
+#18 0.837 prepare: vendor/typephp-skeleton-core/server/src/DrainTrigger.php
+#18 0.840 prepare: vendor/typephp-skeleton-core/server/src/Heartbeat.php
+#18 0.842 prepare: vendor/typephp-skeleton-core/server/src/HttpServer.php
+#18 0.855 prepare: vendor/typephp-skeleton-core/server/src/InFlight.php
+#18 0.857 prepare: vendor/typephp-skeleton-core/server/src/ListenConfig.php
+#18 0.860 prepare: vendor/typephp-skeleton-core/server/src/Listener/SseListener.php
+#18 0.863 prepare: vendor/typephp-skeleton-core/server/src/Listener/WebSocketListener.php
+#18 0.877 prepare: vendor/typephp-skeleton-core/server/src/Relay/RelayTarget.php
+#18 0.878 prepare: vendor/typephp-skeleton-core/server/src/Relay/SseRelay.php
+#18 0.883 prepare: vendor/typephp-skeleton-core/server/src/Relay/WsRelay.php
+#18 0.888 prepare: vendor/typephp-skeleton-core/server/src/ServerManager.php
+#18 0.890 prepare: vendor/typephp-skeleton-core/server/src/SseConfig.php
+#18 0.891 prepare: vendor/typephp-skeleton-core/server/src/Tcp/FrameDecoder.php
+#18 0.895 prepare: vendor/typephp-skeleton-core/server/src/Tcp/FrameTooLargeException.php
+#18 0.895 prepare: vendor/typephp-skeleton-core/server/src/Tcp/TcpConfig.php
+#18 0.899 prepare: vendor/typephp-skeleton-core/server/src/Tcp/TcpListener.php
+#18 0.903 prepare: vendor/typephp-skeleton-core/server/src/Timer/TimerService.php
+#18 0.908 prepare: vendor/typephp-skeleton-core/server/src/Timer/TimerTask.php
+#18 0.909 prepare: vendor/typephp-skeleton-core/session/src/Exception/SessionException.php
+#18 0.909 prepare: vendor/typephp-skeleton-core/session/src/FileSessionHandler.php
+#18 0.913 prepare: vendor/typephp-skeleton-core/session/src/RedisSessionHandler.php
+#18 0.915 prepare: vendor/typephp-skeleton-core/session/src/Session.php
+#18 0.920 prepare: vendor/typephp-skeleton-core/session/src/SessionManager.php
+#18 0.925 prepare: vendor/typephp-skeleton-core/snowflake/src/Snowflake.php
+#18 0.928 prepare: vendor/typephp-skeleton-core/socket/src/Auth/Ticket.php
+#18 0.931 prepare: vendor/typephp-skeleton-core/socket/src/Protocol/Command.php
+#18 0.933 prepare: vendor/typephp-skeleton-core/socket/src/Protocol/CommandRouter.php
+#18 0.935 prepare: vendor/typephp-skeleton-core/socket/src/Protocol/Frame.php
+#18 0.938 prepare: vendor/typephp-skeleton-core/socket/src/Protocol/SocketKeys.php
+#18 0.940 prepare: vendor/typephp-skeleton-core/socket/src/SocketConfig.php
+#18 0.944 prepare: vendor/typephp-skeleton-core/validation/src/Arr.php
+#18 0.948 prepare: vendor/typephp-skeleton-core/validation/src/Exception/ValidationException.php
+#18 0.949 prepare: vendor/typephp-skeleton-core/validation/src/RuleInterface.php
+#18 0.950 prepare: vendor/typephp-skeleton-core/validation/src/RuleRegistry.php
+#18 0.953 prepare: vendor/typephp-skeleton-core/validation/src/Rules/AlphaDash.php
+#18 0.954 prepare: vendor/typephp-skeleton-core/validation/src/Rules/ArrayType.php
+#18 0.955 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Between.php
+#18 0.956 prepare: vendor/typephp-skeleton-core/validation/src/Rules/BooleanType.php
+#18 0.957 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Confirmed.php
+#18 0.958 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Date.php
+#18 0.959 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Email.php
+#18 0.960 prepare: vendor/typephp-skeleton-core/validation/src/Rules/In.php
+#18 0.961 prepare: vendor/typephp-skeleton-core/validation/src/Rules/IntegerType.php
+#18 0.962 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Max.php
+#18 0.963 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Min.php
+#18 0.964 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Numeric.php
+#18 0.966 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Regex.php
+#18 0.967 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Required.php
+#18 0.968 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Same.php
+#18 0.969 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Size.php
+#18 0.970 prepare: vendor/typephp-skeleton-core/validation/src/Rules/StringType.php
+#18 0.971 prepare: vendor/typephp-skeleton-core/validation/src/Rules/Url.php
+#18 0.973 prepare: vendor/typephp-skeleton-core/validation/src/Validator.php
+#18 0.977 prepare: support/AotCompat.php
+#18 0.984 prepare: support/App.php
+#18 0.985 prepare: support/Autoload.php
+#18 0.987 prepare: support/Captchas.php
+#18 0.989 prepare: support/Events.php
+#18 0.990 prepare: support/FakeConnection.php
+#18 0.991 prepare: support/RateLimits.php
+#18 0.994 prepare: support/SelfCheck.php
+#18 1.009 prepare: support/WorkerStatus.php
+#18 1.012 prepare: config/App.php
+#18 1.012 prepare: config/Cache.php
+#18 1.013 prepare: config/Captcha.php
+#18 1.014 prepare: config/Coop.php
+#18 1.015 prepare: config/Cors.php
+#18 1.016 prepare: config/Database.php
+#18 1.017 prepare: config/Event.php
+#18 1.017 prepare: config/Game.php
+#18 1.018 prepare: config/Log.php
+#18 1.019 prepare: config/Middleware.php
+#18 1.020 prepare: config/RateLimiter.php
+#18 1.021 prepare: config/Redis.php
+#18 1.021 prepare: config/Route.php
+#18 1.023 prepare: config/Sensitive.php
+#18 1.024 prepare: config/Server.php
+#18 1.026 prepare: config/Session.php
+#18 1.027 prepare: config/Snowflake.php
+#18 1.027 prepare: config/Socket.php
+#18 1.028 prepare: config/Sse.php
+#18 1.029 prepare: config/Tcp.php
+#18 1.030 prepare: config/Timer.php
+#18 1.031 prepare: app/Controller/IndexController.php
+#18 1.033 prepare: app/Controller/SocketController.php
+#18 1.034 prepare: app/Controller/SocketInternalController.php
+#18 1.039 prepare: app/Controller/TestController.php
+#18 1.040 prepare: app/Event/UserRegistered.php
+#18 1.041 prepare: app/Game/Card.php
+#18 1.043 prepare: app/Game/DdzHandler.php
+#18 1.047 prepare: app/Game/RoomService.php
+#18 1.091 prepare: app/Game/RoomStore.php
+#18 1.097 prepare: app/Game/Rules.php
+#18 1.106 prepare: app/Generated/Wire.php
+#18 1.107 prepare: app/Listener/AssignDefaultRole.php
+#18 1.108 prepare: app/Listener/SendWelcomeMail.php
+#18 1.109 prepare: app/Listener/WriteAuditLog.php
+#18 1.110 prepare: app/Middleware/RequestLogMiddleware.php
+#18 1.112 prepare: app/Server/MasterHttpServer.php
+#18 1.123 prepare: app/Server/MasterTcpListener.php
+#18 1.126 prepare: app/Server/MasterWebSocketConnection.php
+#18 1.128 prepare: app/Server/MasterWebSocketListener.php
+#18 1.133 prepare: app/Service/AdminRepository.php
+#18 1.134 prepare: app/Service/MessageId.php
+#18 1.135 prepare: app/Service/MessageRepository.php
+#18 1.136 prepare: app/Service/RoomChannel/RoomChannelInterface.php
+#18 1.137 prepare: app/Service/RoomChannel/SwooleRoomChannel.php
+#18 1.141 prepare: app/Socket/CommandMap.php
+#18 1.144 prepare: app/Socket/ImHandler.php
+#18 1.147 prepare: app/Socket/Presence.php
+#18 1.150 prepare: app/Tcp/EchoHandler.php
+#18 1.150 prepare: app/Timer/DemoTimers.php
+#18 1.152 prepare: app/WebSocket/DdzSocketHandler.php
+#18 1.158 prepare: app/WebSocket/EchoHandler.php
+#18 1.159 prepare: app/WebSocket/GameRoomHandler.php
+#18 1.168 prepare: app/WebSocket/RoomProtocol.php
+#18 1.172 prepare: app/WebSocket/WsMux.php
+#18 1.175 prepare: app/Wire/Providers.php
+#18 1.175 prepare: main.php
+#18 1.217 prepare completed: 251 source files in total
+#18 1.239 convert: vendor/typephp-skeleton-core/contracts/src/CacheInterface.php
+#18 1.240 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/CacheInterface.php
+#18 1.242 convert: vendor/typephp-skeleton-core/cache/src/Exception/CacheException.php
+#18 1.243 generate arginfo file: vendor/typephp-skeleton-core/cache/src/Exception/CacheException.php
+#18 1.244 convert: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheKey.php
+#18 1.244 generate arginfo file: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheKey.php
+#18 1.245 convert: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheValue.php
+#18 1.245 generate arginfo file: vendor/typephp-skeleton-core/cache/src/Exception/InvalidCacheValue.php
+#18 1.245 convert: vendor/typephp-skeleton-core/cache/src/Store.php
+#18 1.258 generate arginfo file: vendor/typephp-skeleton-core/cache/src/Store.php
+#18 1.262 convert: vendor/typephp-skeleton-core/cache/src/ArrayStore.php
+#18 1.272 generate arginfo file: vendor/typephp-skeleton-core/cache/src/ArrayStore.php
+#18 1.274 convert: config/App.php
+#18 1.276 generate arginfo file: config/App.php
+#18 1.277 convert: config/Server.php
+#18 1.278 generate arginfo file: config/Server.php
+#18 1.280 convert: config/Timer.php
+#18 1.280 generate arginfo file: config/Timer.php
+#18 1.281 convert: config/Sse.php
+#18 1.281 generate arginfo file: config/Sse.php
+#18 1.282 convert: config/Tcp.php
+#18 1.282 generate arginfo file: config/Tcp.php
+#18 1.283 convert: config/Socket.php
+#18 1.284 generate arginfo file: config/Socket.php
+#18 1.285 convert: config/Coop.php
+#18 1.286 generate arginfo file: config/Coop.php
+#18 1.287 convert: config/Snowflake.php
+#18 1.288 generate arginfo file: config/Snowflake.php
+#18 1.288 convert: config/Sensitive.php
+#18 1.288 generate arginfo file: config/Sensitive.php
+#18 1.289 convert: config/Database.php
+#18 1.290 generate arginfo file: config/Database.php
+#18 1.292 convert: config/Log.php
+#18 1.292 generate arginfo file: config/Log.php
+#18 1.293 convert: config/Cors.php
+#18 1.294 generate arginfo file: config/Cors.php
+#18 1.295 convert: config/Redis.php
+#18 1.295 generate arginfo file: config/Redis.php
+#18 1.296 convert: config/Cache.php
+#18 1.297 generate arginfo file: config/Cache.php
+#18 1.298 convert: config/Session.php
+#18 1.298 generate arginfo file: config/Session.php
+#18 1.299 convert: vendor/typephp-skeleton-core/event/src/Event.php
+#18 1.301 generate arginfo file: vendor/typephp-skeleton-core/event/src/Event.php
+#18 1.301 convert: app/Event/UserRegistered.php
+#18 1.302 generate arginfo file: app/Event/UserRegistered.php
+#18 1.303 convert: vendor/typephp-skeleton-core/contracts/src/EventListenerInterface.php
+#18 1.303 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/EventListenerInterface.php
+#18 1.304 convert: app/Listener/AssignDefaultRole.php
+#18 1.305 generate arginfo file: app/Listener/AssignDefaultRole.php
+#18 1.306 convert: app/Listener/SendWelcomeMail.php
+#18 1.307 generate arginfo file: app/Listener/SendWelcomeMail.php
+#18 1.308 convert: app/Listener/WriteAuditLog.php
+#18 1.309 generate arginfo file: app/Listener/WriteAuditLog.php
+#18 1.310 convert: config/Event.php
+#18 1.310 generate arginfo file: config/Event.php
+#18 1.311 convert: config/RateLimiter.php
+#18 1.311 generate arginfo file: config/RateLimiter.php
+#18 1.312 convert: config/Captcha.php
+#18 1.312 generate arginfo file: config/Captcha.php
+#18 1.313 convert: vendor/typephp-skeleton-core/config/src/Registry.php
+#18 1.330 generate arginfo file: vendor/typephp-skeleton-core/config/src/Registry.php
+#18 1.335 convert: vendor/typephp-skeleton-core/config/src/EnvOverride.php
+#18 1.339 generate arginfo file: vendor/typephp-skeleton-core/config/src/EnvOverride.php
+#18 1.341 convert: vendor/typephp-skeleton-core/contracts/src/LoggerInterface.php
+#18 1.342 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/LoggerInterface.php
+#18 1.343 convert: vendor/typephp-skeleton-core/config/src/Repository.php
+#18 1.348 generate arginfo file: vendor/typephp-skeleton-core/config/src/Repository.php
+#18 1.350 convert: vendor/typephp-skeleton-core/cache/src/FileStore.php
+#18 1.386 generate arginfo file: vendor/typephp-skeleton-core/cache/src/FileStore.php
+#18 1.390 convert: vendor/typephp-skeleton-core/redis/src/Exception/RedisException.php
+#18 1.390 generate arginfo file: vendor/typephp-skeleton-core/redis/src/Exception/RedisException.php
+#18 1.391 convert: vendor/typephp-skeleton-core/redis/src/Exception/RedisPoolTimeoutException.php
+#18 1.391 generate arginfo file: vendor/typephp-skeleton-core/redis/src/Exception/RedisPoolTimeoutException.php
+#18 1.392 convert: vendor/typephp-skeleton-core/redis/src/Resp.php
+#18 1.394 generate arginfo file: vendor/typephp-skeleton-core/redis/src/Resp.php
+#18 1.395 convert: vendor/typephp-skeleton-core/redis/src/RespError.php
+#18 1.395 generate arginfo file: vendor/typephp-skeleton-core/redis/src/RespError.php
+#18 1.396 convert: vendor/typephp-skeleton-core/redis/src/Exception/IncompleteReply.php
+#18 1.396 generate arginfo file: vendor/typephp-skeleton-core/redis/src/Exception/IncompleteReply.php
+#18 1.396 convert: vendor/typephp-skeleton-core/redis/src/RespReader.php
+#18 1.404 generate arginfo file: vendor/typephp-skeleton-core/redis/src/RespReader.php
+#18 1.406 convert: vendor/typephp-skeleton-core/redis/src/RedisConnection.php
+#18 1.422 generate arginfo file: vendor/typephp-skeleton-core/redis/src/RedisConnection.php
+#18 1.426 convert: vendor/typephp-skeleton-core/redis/src/RedisPool.php
+#18 1.451 generate arginfo file: vendor/typephp-skeleton-core/redis/src/RedisPool.php
+#18 1.457 convert: vendor/typephp-skeleton-core/redis/src/Redis.php
+#18 1.477 generate arginfo file: vendor/typephp-skeleton-core/redis/src/Redis.php
+#18 1.482 convert: vendor/typephp-skeleton-core/cache/src/RedisStore.php
+#18 1.489 generate arginfo file: vendor/typephp-skeleton-core/cache/src/RedisStore.php
+#18 1.491 convert: vendor/typephp-skeleton-core/cache/src/Cache.php
+#18 1.494 generate arginfo file: vendor/typephp-skeleton-core/cache/src/Cache.php
+#18 1.496 convert: vendor/typephp-skeleton-core/captcha/src/Exception/CaptchaException.php
+#18 1.497 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/Exception/CaptchaException.php
+#18 1.498 convert: vendor/typephp-skeleton-core/captcha/src/Glyphs.php
+#18 1.501 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/Glyphs.php
+#18 1.502 convert: vendor/typephp-skeleton-core/captcha/src/SvgRenderer.php
+#18 1.517 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/SvgRenderer.php
+#18 1.521 convert: vendor/typephp-skeleton-core/captcha/src/CaptchaChallenge.php
+#18 1.523 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/CaptchaChallenge.php
+#18 1.524 convert: vendor/typephp-skeleton-core/captcha/src/CaptchaVerdict.php
+#18 1.525 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/CaptchaVerdict.php
+#18 1.526 convert: vendor/typephp-skeleton-core/captcha/src/Captcha.php
+#18 1.540 generate arginfo file: vendor/typephp-skeleton-core/captcha/src/Captcha.php
+#18 1.544 convert: vendor/typephp-skeleton-core/contracts/src/ConnectionInterface.php
+#18 1.544 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/ConnectionInterface.php
+#18 1.545 convert: vendor/typephp-skeleton-core/contracts/src/EventDispatcherInterface.php
+#18 1.545 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/EventDispatcherInterface.php
+#18 1.546 convert: vendor/typephp-skeleton-core/contracts/src/Response.php
+#18 1.553 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/Response.php
+#18 1.556 convert: vendor/typephp-skeleton-core/contracts/src/RequestBodyProviderInterface.php
+#18 1.556 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/RequestBodyProviderInterface.php
+#18 1.557 convert: vendor/typephp-skeleton-core/contracts/src/UploadedFileInterface.php
+#18 1.557 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/UploadedFileInterface.php
+#18 1.558 convert: vendor/typephp-skeleton-core/contracts/src/Request.php
+#18 1.577 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/Request.php
+#18 1.581 convert: vendor/typephp-skeleton-core/contracts/src/HttpHandlerInterface.php
+#18 1.581 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/HttpHandlerInterface.php
+#18 1.582 convert: vendor/typephp-skeleton-core/contracts/src/MiddlewareInterface.php
+#18 1.583 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/MiddlewareInterface.php
+#18 1.583 convert: vendor/typephp-skeleton-core/contracts/src/SessionHandlerInterface.php
+#18 1.584 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/SessionHandlerInterface.php
+#18 1.585 convert: vendor/typephp-skeleton-core/contracts/src/SocketConnectionInterface.php
+#18 1.585 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/SocketConnectionInterface.php
+#18 1.586 convert: vendor/typephp-skeleton-core/contracts/src/SocketHandlerInterface.php
+#18 1.586 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/SocketHandlerInterface.php
+#18 1.587 convert: vendor/typephp-skeleton-core/contracts/src/SocketSessionInterface.php
+#18 1.587 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/SocketSessionInterface.php
+#18 1.588 convert: vendor/typephp-skeleton-core/contracts/src/TcpHandlerInterface.php
+#18 1.589 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/TcpHandlerInterface.php
+#18 1.590 convert: vendor/typephp-skeleton-core/contracts/src/WebSocketHandlerInterface.php
+#18 1.590 generate arginfo file: vendor/typephp-skeleton-core/contracts/src/WebSocketHandlerInterface.php
+#18 1.591 convert: vendor/typephp-skeleton-core/cors/src/CorsPolicy.php
+#18 1.605 generate arginfo file: vendor/typephp-skeleton-core/cors/src/CorsPolicy.php
+#18 1.609 convert: vendor/typephp-skeleton-core/cors/src/CorsMiddleware.php
+#18 1.616 generate arginfo file: vendor/typephp-skeleton-core/cors/src/CorsMiddleware.php
+#18 1.618 convert: vendor/typephp-skeleton-core/database/src/ConnectionFactory.php
+#18 1.622 generate arginfo file: vendor/typephp-skeleton-core/database/src/ConnectionFactory.php
+#18 1.624 convert: vendor/typephp-skeleton-core/database/src/PoolTimeoutException.php
+#18 1.625 generate arginfo file: vendor/typephp-skeleton-core/database/src/PoolTimeoutException.php
+#18 1.625 convert: vendor/typephp-skeleton-core/database/src/ConnectionPool.php
+#18 1.649 generate arginfo file: vendor/typephp-skeleton-core/database/src/ConnectionPool.php
+#18 1.654 convert: vendor/typephp-skeleton-core/database/src/QueryLogger.php
+#18 1.661 generate arginfo file: vendor/typephp-skeleton-core/database/src/QueryLogger.php
+#18 1.662 convert: vendor/typephp-skeleton-core/database/src/DB.php
+#18 1.672 generate arginfo file: vendor/typephp-skeleton-core/database/src/DB.php
+#18 1.675 convert: vendor/typephp-skeleton-core/event/src/Exception/InvalidListener.php
+#18 1.675 generate arginfo file: vendor/typephp-skeleton-core/event/src/Exception/InvalidListener.php
+#18 1.676 convert: vendor/typephp-skeleton-core/event/src/Dispatcher.php
+#18 1.685 generate arginfo file: vendor/typephp-skeleton-core/event/src/Dispatcher.php
+#18 1.687 convert: vendor/typephp-skeleton-core/gateway/src/GatewayMetrics.php
+#18 1.691 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/GatewayMetrics.php
+#18 1.692 convert: vendor/typephp-skeleton-core/socket/src/SocketConfig.php
+#18 1.700 generate arginfo file: vendor/typephp-skeleton-core/socket/src/SocketConfig.php
+#18 1.702 convert: vendor/typephp-skeleton-core/socket/src/Protocol/SocketKeys.php
+#18 1.705 generate arginfo file: vendor/typephp-skeleton-core/socket/src/Protocol/SocketKeys.php
+#18 1.706 convert: vendor/typephp-skeleton-core/gateway/src/PresenceStore.php
+#18 1.710 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/PresenceStore.php
+#18 1.712 convert: vendor/typephp-skeleton-core/jwt/src/JwtException.php
+#18 1.713 generate arginfo file: vendor/typephp-skeleton-core/jwt/src/JwtException.php
+#18 1.713 convert: vendor/typephp-skeleton-core/jwt/src/Jwt.php
+#18 1.728 generate arginfo file: vendor/typephp-skeleton-core/jwt/src/Jwt.php
+#18 1.731 convert: vendor/typephp-skeleton-core/socket/src/Auth/Ticket.php
+#18 1.737 generate arginfo file: vendor/typephp-skeleton-core/socket/src/Auth/Ticket.php
+#18 1.738 convert: vendor/typephp-skeleton-core/internal-api/src/InternalClient.php
+#18 1.753 generate arginfo file: vendor/typephp-skeleton-core/internal-api/src/InternalClient.php
+#18 1.757 convert: vendor/typephp-skeleton-core/gateway/src/NodeRegistry.php
+#18 1.761 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/NodeRegistry.php
+#18 1.763 convert: vendor/typephp-skeleton-core/socket/src/Protocol/Command.php
+#18 1.766 generate arginfo file: vendor/typephp-skeleton-core/socket/src/Protocol/Command.php
+#18 1.767 convert: vendor/typephp-skeleton-core/socket/src/Protocol/Frame.php
+#18 1.774 generate arginfo file: vendor/typephp-skeleton-core/socket/src/Protocol/Frame.php
+#18 1.776 convert: vendor/typephp-skeleton-core/server/src/Connection/ConnectionRegistry.php
+#18 1.796 generate arginfo file: vendor/typephp-skeleton-core/server/src/Connection/ConnectionRegistry.php
+#18 1.800 convert: vendor/typephp-skeleton-core/redis/src/RedisSubscriber.php
+#18 1.814 generate arginfo file: vendor/typephp-skeleton-core/redis/src/RedisSubscriber.php
+#18 1.817 convert: vendor/typephp-skeleton-core/gateway/src/PushConsumer.php
+#18 1.825 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/PushConsumer.php
+#18 1.827 convert: vendor/typephp-skeleton-core/gateway/src/RateLimiter.php
+#18 1.831 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/RateLimiter.php
+#18 1.833 convert: vendor/typephp-skeleton-core/server/src/Timer/TimerTask.php
+#18 1.834 generate arginfo file: vendor/typephp-skeleton-core/server/src/Timer/TimerTask.php
+#18 1.834 convert: vendor/typephp-skeleton-core/server/src/Timer/TimerService.php
+#18 1.846 generate arginfo file: vendor/typephp-skeleton-core/server/src/Timer/TimerService.php
+#18 1.849 convert: vendor/typephp-skeleton-core/gateway/src/SocketConnection.php
+#18 1.854 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/SocketConnection.php
+#18 1.856 convert: vendor/typephp-skeleton-core/gateway/src/GatewayWorker.php
+#18 1.897 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/GatewayWorker.php
+#18 1.905 convert: vendor/typephp-skeleton-core/gateway/src/GatewayServer.php
+#18 1.911 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/GatewayServer.php
+#18 1.913 convert: vendor/typephp-skeleton-core/gateway/src/Session.php
+#18 1.914 generate arginfo file: vendor/typephp-skeleton-core/gateway/src/Session.php
+#18 1.915 convert: vendor/typephp-skeleton-core/http/src/MimeTypes.php
+#18 1.920 generate arginfo file: vendor/typephp-skeleton-core/http/src/MimeTypes.php
+#18 1.924 convert: vendor/typephp-skeleton-core/http/src/UploadedFile.php
+#18 1.935 generate arginfo file: vendor/typephp-skeleton-core/http/src/UploadedFile.php
+#18 1.938 convert: vendor/typephp-skeleton-core/http/src/SwooleRequestBody.php
+#18 1.941 generate arginfo file: vendor/typephp-skeleton-core/http/src/SwooleRequestBody.php
+#18 1.942 convert: vendor/typephp-skeleton-core/http/src/SwooleRequestAdapter.php
+#18 1.954 generate arginfo file: vendor/typephp-skeleton-core/http/src/SwooleRequestAdapter.php
+#18 1.956 convert: vendor/typephp-skeleton-core/http/src/SwooleResponseWriter.php
+#18 1.965 generate arginfo file: vendor/typephp-skeleton-core/http/src/SwooleResponseWriter.php
+#18 1.969 convert: vendor/typephp-skeleton-core/internal-api/src/InternalTokenMiddleware.php
+#18 1.973 generate arginfo file: vendor/typephp-skeleton-core/internal-api/src/InternalTokenMiddleware.php
+#18 1.975 convert: support/WorkerStatus.php
+#18 1.983 generate arginfo file: support/WorkerStatus.php
+#18 1.985 convert: vendor/typephp-skeleton-core/orm/src/Exception/ModelNotFoundException.php
+#18 1.989 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Exception/ModelNotFoundException.php
+#18 1.991 convert: vendor/typephp-skeleton-core/orm/src/Query/Identifier.php
+#18 1.998 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Query/Identifier.php
+#18 2.001 convert: vendor/typephp-skeleton-core/orm/src/Query/Compiled.php
+#18 2.002 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Query/Compiled.php
+#18 2.005 convert: vendor/typephp-skeleton-core/orm/src/Query/Builder.php
+#18 2.063 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Query/Builder.php
+#18 2.079 convert: vendor/typephp-skeleton-core/orm/src/Relations/Relation.php
+#18 2.083 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Relations/Relation.php
+#18 2.085 convert: vendor/typephp-skeleton-core/orm/src/Relations/HasMany.php
+#18 2.093 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Relations/HasMany.php
+#18 2.095 convert: vendor/typephp-skeleton-core/orm/src/Relations/HasOne.php
+#18 2.103 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Relations/HasOne.php
+#18 2.105 convert: vendor/typephp-skeleton-core/orm/src/Relations/BelongsTo.php
+#18 2.116 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Relations/BelongsTo.php
+#18 2.118 convert: vendor/typephp-skeleton-core/orm/src/Relations/BelongsToMany.php
+#18 2.133 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Relations/BelongsToMany.php
+#18 2.136 convert: vendor/typephp-skeleton-core/orm/src/Model.php
+#18 2.160 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Model.php
+#18 2.169 convert: vendor/typephp-skeleton-core/orm/src/Paginator.php
+#18 2.173 generate arginfo file: vendor/typephp-skeleton-core/orm/src/Paginator.php
+#18 2.174 convert: support/AotCompat.php
+#18 2.209 generate arginfo file: support/AotCompat.php
+#18 2.216 convert: app/Controller/IndexController.php
+#18 2.222 generate arginfo file: app/Controller/IndexController.php
+#18 2.224 convert: app/Controller/TestController.php
+#18 2.227 generate arginfo file: app/Controller/TestController.php
+#18 2.228 convert: app/Controller/SocketController.php
+#18 2.234 generate arginfo file: app/Controller/SocketController.php
+#18 2.237 convert: app/Socket/ImHandler.php
+#18 2.244 generate arginfo file: app/Socket/ImHandler.php
+#18 2.246 convert: config/Game.php
+#18 2.247 generate arginfo file: config/Game.php
+#18 2.248 convert: app/Game/RoomStore.php
+#18 2.269 generate arginfo file: app/Game/RoomStore.php
+#18 2.276 convert: app/Game/Card.php
+#18 2.281 generate arginfo file: app/Game/Card.php
+#18 2.283 convert: app/Game/Rules.php
+#18 2.317 generate arginfo file: app/Game/Rules.php
+#18 2.325 convert: vendor/typephp-skeleton-core/server/src/Relay/RelayTarget.php
+#18 2.329 generate arginfo file: vendor/typephp-skeleton-core/server/src/Relay/RelayTarget.php
+#18 2.330 convert: vendor/typephp-skeleton-core/server/src/Relay/SseRelay.php
+#18 2.343 generate arginfo file: vendor/typephp-skeleton-core/server/src/Relay/SseRelay.php
+#18 2.348 convert: vendor/typephp-skeleton-core/server/src/Relay/WsRelay.php
+#18 2.362 generate arginfo file: vendor/typephp-skeleton-core/server/src/Relay/WsRelay.php
+#18 2.368 convert: vendor/typephp-skeleton-core/server/src/Connection/RegistryHolder.php
+#18 2.378 generate arginfo file: vendor/typephp-skeleton-core/server/src/Connection/RegistryHolder.php
+#18 2.382 convert: vendor/typephp-skeleton-core/push/src/OfflineQueue.php
+#18 2.393 generate arginfo file: vendor/typephp-skeleton-core/push/src/OfflineQueue.php
+#18 2.396 convert: vendor/typephp-skeleton-core/push/src/PushClient.php
+#18 2.407 generate arginfo file: vendor/typephp-skeleton-core/push/src/PushClient.php
+#18 2.410 convert: app/Game/RoomService.php
+#18 2.600 generate arginfo file: app/Game/RoomService.php
+#18 2.630 convert: app/Game/DdzHandler.php
+#18 2.642 generate arginfo file: app/Game/DdzHandler.php
+#18 2.646 convert: vendor/typephp-skeleton-core/socket/src/Protocol/CommandRouter.php
+#18 2.652 generate arginfo file: vendor/typephp-skeleton-core/socket/src/Protocol/CommandRouter.php
+#18 2.653 convert: app/Socket/CommandMap.php
+#18 2.663 generate arginfo file: app/Socket/CommandMap.php
+#18 2.667 convert: app/Controller/SocketInternalController.php
+#18 2.687 generate arginfo file: app/Controller/SocketInternalController.php
+#18 2.692 convert: vendor/typephp-skeleton-core/route/src/RouteCompiler.php
+#18 2.703 generate arginfo file: vendor/typephp-skeleton-core/route/src/RouteCompiler.php
+#18 2.707 convert: vendor/typephp-skeleton-core/route/src/Route.php
+#18 2.715 generate arginfo file: vendor/typephp-skeleton-core/route/src/Route.php
+#18 2.718 convert: vendor/typephp-skeleton-core/route/src/RouteCollector.php
+#18 2.745 generate arginfo file: vendor/typephp-skeleton-core/route/src/RouteCollector.php
+#18 2.756 convert: config/Route.php
+#18 2.760 generate arginfo file: config/Route.php
+#18 2.761 convert: vendor/typephp-skeleton-core/route/src/DispatchResult.php
+#18 2.764 generate arginfo file: vendor/typephp-skeleton-core/route/src/DispatchResult.php
+#18 2.766 convert: vendor/typephp-skeleton-core/route/src/Dispatcher.php
+#18 2.788 generate arginfo file: vendor/typephp-skeleton-core/route/src/Dispatcher.php
+#18 2.794 convert: vendor/typephp-skeleton-core/kernel/src/Router.php
+#18 2.812 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/Router.php
+#18 2.817 convert: app/Wire/Providers.php
+#18 2.819 generate arginfo file: app/Wire/Providers.php
+#18 2.820 convert: app/Generated/Wire.php
+#18 2.825 generate arginfo file: app/Generated/Wire.php
+#18 2.827 convert: vendor/typephp-skeleton-core/log/src/Level.php
+#18 2.831 generate arginfo file: vendor/typephp-skeleton-core/log/src/Level.php
+#18 2.834 convert: vendor/typephp-skeleton-core/log/src/Record.php
+#18 2.839 generate arginfo file: vendor/typephp-skeleton-core/log/src/Record.php
+#18 2.841 convert: vendor/typephp-skeleton-core/log/src/HandlerInterface.php
+#18 2.843 generate arginfo file: vendor/typephp-skeleton-core/log/src/HandlerInterface.php
+#18 2.845 convert: vendor/typephp-skeleton-core/log/src/FormatterInterface.php
+#18 2.845 generate arginfo file: vendor/typephp-skeleton-core/log/src/FormatterInterface.php
+#18 2.846 convert: vendor/typephp-skeleton-core/log/src/LineFormatter.php
+#18 2.852 generate arginfo file: vendor/typephp-skeleton-core/log/src/LineFormatter.php
+#18 2.854 convert: vendor/typephp-skeleton-core/log/src/AbstractHandler.php
+#18 2.862 generate arginfo file: vendor/typephp-skeleton-core/log/src/AbstractHandler.php
+#18 2.865 convert: vendor/typephp-skeleton-core/log/src/CoroutineLock.php
+#18 2.869 generate arginfo file: vendor/typephp-skeleton-core/log/src/CoroutineLock.php
+#18 2.871 convert: vendor/typephp-skeleton-core/log/src/FileHandler.php
+#18 2.885 generate arginfo file: vendor/typephp-skeleton-core/log/src/FileHandler.php
+#18 2.888 convert: vendor/typephp-skeleton-core/log/src/StreamHandler.php
+#18 2.894 generate arginfo file: vendor/typephp-skeleton-core/log/src/StreamHandler.php
+#18 2.897 convert: vendor/typephp-skeleton-core/log/src/ContextNormalizer.php
+#18 2.907 generate arginfo file: vendor/typephp-skeleton-core/log/src/ContextNormalizer.php
+#18 2.911 convert: vendor/typephp-skeleton-core/log/src/Logger.php
+#18 2.922 generate arginfo file: vendor/typephp-skeleton-core/log/src/Logger.php
+#18 2.926 convert: vendor/typephp-skeleton-core/log/src/JsonFormatter.php
+#18 2.928 generate arginfo file: vendor/typephp-skeleton-core/log/src/JsonFormatter.php
+#18 2.930 convert: vendor/typephp-skeleton-core/log/src/LoggerFactory.php
+#18 2.938 generate arginfo file: vendor/typephp-skeleton-core/log/src/LoggerFactory.php
+#18 2.942 convert: app/Middleware/RequestLogMiddleware.php
+#18 2.947 generate arginfo file: app/Middleware/RequestLogMiddleware.php
+#18 2.949 convert: config/Middleware.php
+#18 2.952 generate arginfo file: config/Middleware.php
+#18 2.954 convert: vendor/typephp-skeleton-core/kernel/src/NextHandler.php
+#18 2.961 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/NextHandler.php
+#18 2.962 convert: vendor/typephp-skeleton-core/kernel/src/MiddlewareChain.php
+#18 2.966 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/MiddlewareChain.php
+#18 2.967 convert: vendor/typephp-skeleton-core/kernel/src/MiddlewareResolver.php
+#18 2.971 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/MiddlewareResolver.php
+#18 2.973 convert: vendor/typephp-skeleton-core/kernel/src/ResponseNormalizer.php
+#18 2.976 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/ResponseNormalizer.php
+#18 2.978 convert: vendor/typephp-skeleton-core/kernel/src/UnsupportedParameterException.php
+#18 2.980 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/UnsupportedParameterException.php
+#18 2.981 convert: vendor/typephp-skeleton-core/kernel/src/ControllerInvoker.php
+#18 2.997 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/ControllerInvoker.php
+#18 3.002 convert: vendor/typephp-skeleton-core/kernel/src/StaticFile.php
+#18 3.023 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/StaticFile.php
+#18 3.028 convert: vendor/typephp-skeleton-core/kernel/src/ExceptionHandler.php
+#18 3.040 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/ExceptionHandler.php
+#18 3.043 convert: vendor/typephp-skeleton-core/kernel/src/RoutingCore.php
+#18 3.044 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/RoutingCore.php
+#18 3.046 convert: vendor/typephp-skeleton-core/kernel/src/ControllerCore.php
+#18 3.050 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/ControllerCore.php
+#18 3.052 convert: vendor/typephp-skeleton-core/kernel/src/App.php
+#18 3.069 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/App.php
+#18 3.074 convert: vendor/typephp-skeleton-core/server/src/ListenConfig.php
+#18 3.082 generate arginfo file: vendor/typephp-skeleton-core/server/src/ListenConfig.php
+#18 3.084 convert: vendor/typephp-skeleton-core/server/src/Tcp/FrameTooLargeException.php
+#18 3.085 generate arginfo file: vendor/typephp-skeleton-core/server/src/Tcp/FrameTooLargeException.php
+#18 3.086 convert: vendor/typephp-skeleton-core/server/src/Tcp/FrameDecoder.php
+#18 3.103 generate arginfo file: vendor/typephp-skeleton-core/server/src/Tcp/FrameDecoder.php
+#18 3.107 convert: vendor/typephp-skeleton-core/server/src/Tcp/TcpConfig.php
+#18 3.112 generate arginfo file: vendor/typephp-skeleton-core/server/src/Tcp/TcpConfig.php
+#18 3.114 convert: vendor/typephp-skeleton-core/kernel/src/RouterHandler.php
+#18 3.117 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/RouterHandler.php
+#18 3.119 convert: app/Socket/Presence.php
+#18 3.126 generate arginfo file: app/Socket/Presence.php
+#18 3.130 convert: app/Timer/DemoTimers.php
+#18 3.137 generate arginfo file: app/Timer/DemoTimers.php
+#18 3.139 convert: app/Server/MasterTcpListener.php
+#18 3.155 generate arginfo file: app/Server/MasterTcpListener.php
+#18 3.159 convert: app/Tcp/EchoHandler.php
+#18 3.160 generate arginfo file: app/Tcp/EchoHandler.php
+#18 3.162 convert: vendor/typephp-skeleton-core/server/src/Connection/SseConnection.php
+#18 3.167 generate arginfo file: vendor/typephp-skeleton-core/server/src/Connection/SseConnection.php
+#18 3.172 convert: vendor/typephp-skeleton-core/server/src/Listener/SseListener.php
+#18 3.187 generate arginfo file: vendor/typephp-skeleton-core/server/src/Listener/SseListener.php
+#18 3.192 convert: app/WebSocket/DdzSocketHandler.php
+#18 3.215 generate arginfo file: app/WebSocket/DdzSocketHandler.php
+#18 3.220 convert: app/WebSocket/RoomProtocol.php
+#18 3.235 generate arginfo file: app/WebSocket/RoomProtocol.php
+#18 3.240 convert: app/Service/RoomChannel/RoomChannelInterface.php
+#18 3.242 generate arginfo file: app/Service/RoomChannel/RoomChannelInterface.php
+#18 3.244 convert: app/WebSocket/GameRoomHandler.php
+#18 3.277 generate arginfo file: app/WebSocket/GameRoomHandler.php
+#18 3.285 convert: app/WebSocket/EchoHandler.php
+#18 3.289 generate arginfo file: app/WebSocket/EchoHandler.php
+#18 3.290 convert: app/WebSocket/WsMux.php
+#18 3.299 generate arginfo file: app/WebSocket/WsMux.php
+#18 3.303 convert: app/Service/RoomChannel/SwooleRoomChannel.php
+#18 3.318 generate arginfo file: app/Service/RoomChannel/SwooleRoomChannel.php
+#18 3.323 convert: app/Server/MasterWebSocketConnection.php
+#18 3.327 generate arginfo file: app/Server/MasterWebSocketConnection.php
+#18 3.330 convert: app/Server/MasterWebSocketListener.php
+#18 3.349 generate arginfo file: app/Server/MasterWebSocketListener.php
+#18 3.355 convert: app/Server/MasterHttpServer.php
+#18 3.399 generate arginfo file: app/Server/MasterHttpServer.php
+#18 3.409 convert: vendor/typephp-skeleton-core/server/src/InFlight.php
+#18 3.416 generate arginfo file: vendor/typephp-skeleton-core/server/src/InFlight.php
+#18 3.419 convert: vendor/typephp-skeleton-core/server/src/Connection/SwooleWebSocketConnection.php
+#18 3.423 generate arginfo file: vendor/typephp-skeleton-core/server/src/Connection/SwooleWebSocketConnection.php
+#18 3.424 convert: vendor/typephp-skeleton-core/server/src/Heartbeat.php
+#18 3.430 generate arginfo file: vendor/typephp-skeleton-core/server/src/Heartbeat.php
+#18 3.432 convert: vendor/typephp-skeleton-core/server/src/Listener/WebSocketListener.php
+#18 3.443 generate arginfo file: vendor/typephp-skeleton-core/server/src/Listener/WebSocketListener.php
+#18 3.447 convert: vendor/typephp-skeleton-core/server/src/Tcp/TcpListener.php
+#18 3.461 generate arginfo file: vendor/typephp-skeleton-core/server/src/Tcp/TcpListener.php
+#18 3.466 convert: vendor/typephp-skeleton-core/server/src/DrainTrigger.php
+#18 3.471 generate arginfo file: vendor/typephp-skeleton-core/server/src/DrainTrigger.php
+#18 3.473 convert: vendor/typephp-skeleton-core/server/src/SseConfig.php
+#18 3.475 generate arginfo file: vendor/typephp-skeleton-core/server/src/SseConfig.php
+#18 3.476 convert: vendor/typephp-skeleton-core/server/src/HttpServer.php
+#18 3.512 generate arginfo file: vendor/typephp-skeleton-core/server/src/HttpServer.php
+#18 3.519 convert: vendor/typephp-skeleton-core/server/src/ServerManager.php
+#18 3.523 generate arginfo file: vendor/typephp-skeleton-core/server/src/ServerManager.php
+#18 3.526 convert: vendor/typephp-skeleton-core/kernel/src/Kernel.php
+#18 3.544 generate arginfo file: vendor/typephp-skeleton-core/kernel/src/Kernel.php
+#18 3.550 convert: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitStoreInterface.php
+#18 3.551 generate arginfo file: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitStoreInterface.php
+#18 3.552 convert: vendor/typephp-skeleton-core/rate-limiter/src/InProcessStore.php
+#18 3.561 generate arginfo file: vendor/typephp-skeleton-core/rate-limiter/src/InProcessStore.php
+#18 3.564 convert: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitResult.php
+#18 3.566 generate arginfo file: vendor/typephp-skeleton-core/rate-limiter/src/RateLimitResult.php
+#18 3.568 convert: vendor/typephp-skeleton-core/rate-limiter/src/RateLimiter.php
+#18 3.578 generate arginfo file: vendor/typephp-skeleton-core/rate-limiter/src/RateLimiter.php
+#18 3.580 convert: vendor/typephp-skeleton-core/rate-limiter/src/RedisStore.php
+#18 3.586 generate arginfo file: vendor/typephp-skeleton-core/rate-limiter/src/RedisStore.php
+#18 3.590 convert: vendor/typephp-skeleton-core/route/src/MissingRouteParameterException.php
+#18 3.591 generate arginfo file: vendor/typephp-skeleton-core/route/src/MissingRouteParameterException.php
+#18 3.592 convert: vendor/typephp-skeleton-core/route/src/RouteNotFoundException.php
+#18 3.593 generate arginfo file: vendor/typephp-skeleton-core/route/src/RouteNotFoundException.php
+#18 3.594 convert: vendor/typephp-skeleton-core/route/src/UrlGenerator.php
+#18 3.609 generate arginfo file: vendor/typephp-skeleton-core/route/src/UrlGenerator.php
+#18 3.613 convert: vendor/typephp-skeleton-core/schema/src/ServerVersion.php
+#18 3.625 generate arginfo file: vendor/typephp-skeleton-core/schema/src/ServerVersion.php
+#18 3.628 convert: vendor/typephp-skeleton-core/schema/src/SchemaReader.php
+#18 3.659 generate arginfo file: vendor/typephp-skeleton-core/schema/src/SchemaReader.php
+#18 3.719 convert: vendor/typephp-skeleton-core/sensitive/src/SensitiveFilter.php
+#18 3.726 generate arginfo file: vendor/typephp-skeleton-core/sensitive/src/SensitiveFilter.php
+#18 3.728 convert: vendor/typephp-skeleton-core/session/src/Exception/SessionException.php
+#18 3.730 generate arginfo file: vendor/typephp-skeleton-core/session/src/Exception/SessionException.php
+#18 3.730 convert: vendor/typephp-skeleton-core/session/src/Session.php
+#18 3.745 generate arginfo file: vendor/typephp-skeleton-core/session/src/Session.php
+#18 3.749 convert: vendor/typephp-skeleton-core/session/src/FileSessionHandler.php
+#18 3.758 generate arginfo file: vendor/typephp-skeleton-core/session/src/FileSessionHandler.php
+#18 3.761 convert: vendor/typephp-skeleton-core/session/src/RedisSessionHandler.php
+#18 3.766 generate arginfo file: vendor/typephp-skeleton-core/session/src/RedisSessionHandler.php
+#18 3.767 convert: vendor/typephp-skeleton-core/session/src/SessionManager.php
+#18 3.779 generate arginfo file: vendor/typephp-skeleton-core/session/src/SessionManager.php
+#18 3.785 convert: vendor/typephp-skeleton-core/snowflake/src/Snowflake.php
+#18 3.797 generate arginfo file: vendor/typephp-skeleton-core/snowflake/src/Snowflake.php
+#18 3.800 convert: vendor/typephp-skeleton-core/validation/src/Arr.php
+#18 3.810 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Arr.php
+#18 3.813 convert: vendor/typephp-skeleton-core/validation/src/Exception/ValidationException.php
+#18 3.814 Dynamically calling internal class method `RuntimeException::getMessage()`
+#18 3.815 Dynamically calling internal class method `RuntimeException::getMessage()`
+#18 3.815 Dynamically calling internal class method `RuntimeException::getMessage()`
+#18 3.815 Dynamically calling internal class method `RuntimeException::getMessage()`
+#18 3.816 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Exception/ValidationException.php
+#18 3.819 convert: vendor/typephp-skeleton-core/validation/src/RuleInterface.php
+#18 3.820 generate arginfo file: vendor/typephp-skeleton-core/validation/src/RuleInterface.php
+#18 3.823 convert: vendor/typephp-skeleton-core/validation/src/Rules/Required.php
+#18 3.826 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Required.php
+#18 3.828 convert: vendor/typephp-skeleton-core/validation/src/Rules/StringType.php
+#18 3.829 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/StringType.php
+#18 3.831 convert: vendor/typephp-skeleton-core/validation/src/Rules/IntegerType.php
+#18 3.833 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/IntegerType.php
+#18 3.835 convert: vendor/typephp-skeleton-core/validation/src/Rules/Numeric.php
+#18 3.839 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Numeric.php
+#18 3.841 convert: vendor/typephp-skeleton-core/validation/src/Rules/BooleanType.php
+#18 3.844 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/BooleanType.php
+#18 3.846 convert: vendor/typephp-skeleton-core/validation/src/Rules/ArrayType.php
+#18 3.848 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/ArrayType.php
+#18 3.850 convert: vendor/typephp-skeleton-core/validation/src/Rules/Email.php
+#18 3.852 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Email.php
+#18 3.853 convert: vendor/typephp-skeleton-core/validation/src/Rules/Url.php
+#18 3.857 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Url.php
+#18 3.859 convert: vendor/typephp-skeleton-core/validation/src/Rules/Min.php
+#18 3.863 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Min.php
+#18 3.865 convert: vendor/typephp-skeleton-core/validation/src/Rules/Max.php
+#18 3.870 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Max.php
+#18 3.872 convert: vendor/typephp-skeleton-core/validation/src/Rules/Between.php
+#18 3.877 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Between.php
+#18 3.879 convert: vendor/typephp-skeleton-core/validation/src/Rules/In.php
+#18 3.882 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/In.php
+#18 3.884 convert: vendor/typephp-skeleton-core/validation/src/Rules/Regex.php
+#18 3.886 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Regex.php
+#18 3.888 convert: vendor/typephp-skeleton-core/validation/src/Rules/Date.php
+#18 3.889 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Date.php
+#18 3.893 convert: vendor/typephp-skeleton-core/validation/src/Rules/Confirmed.php
+#18 3.895 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Confirmed.php
+#18 3.896 convert: vendor/typephp-skeleton-core/validation/src/Rules/Same.php
+#18 3.898 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Same.php
+#18 3.900 convert: vendor/typephp-skeleton-core/validation/src/Rules/Size.php
+#18 3.904 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/Size.php
+#18 3.905 convert: vendor/typephp-skeleton-core/validation/src/Rules/AlphaDash.php
+#18 3.907 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Rules/AlphaDash.php
+#18 3.908 convert: vendor/typephp-skeleton-core/validation/src/RuleRegistry.php
+#18 3.913 generate arginfo file: vendor/typephp-skeleton-core/validation/src/RuleRegistry.php
+#18 3.916 convert: vendor/typephp-skeleton-core/validation/src/Validator.php
+#18 3.928 generate arginfo file: vendor/typephp-skeleton-core/validation/src/Validator.php
+#18 3.932 convert: support/App.php
+#18 3.934 generate arginfo file: support/App.php
+#18 3.935 convert: support/Autoload.php
+#18 3.939 generate arginfo file: support/Autoload.php
+#18 3.940 convert: support/Captchas.php
+#18 3.944 generate arginfo file: support/Captchas.php
+#18 3.945 convert: support/Events.php
+#18 3.948 generate arginfo file: support/Events.php
+#18 3.950 convert: support/FakeConnection.php
+#18 3.955 generate arginfo file: support/FakeConnection.php
+#18 3.956 convert: support/RateLimits.php
+#18 3.962 generate arginfo file: support/RateLimits.php
+#18 3.964 convert: app/Service/MessageId.php
+#18 3.966 generate arginfo file: app/Service/MessageId.php
+#18 3.967 convert: support/SelfCheck.php
+#18 4.049 generate arginfo file: support/SelfCheck.php
+#18 4.062 convert: app/Service/AdminRepository.php
+#18 4.063 generate arginfo file: app/Service/AdminRepository.php
+#18 4.063 convert: app/Service/MessageRepository.php
+#18 4.064 generate arginfo file: app/Service/MessageRepository.php
+#18 4.065 convert: main.php
+#18 4.067 generate arginfo file: main.php
+#18 7.709 [pch] built: build/cache/pch/cdbe5e8715182bf3005ab166/typephp_pch.hpp.gch
+#18 7.709 Starting parallel compilation with 8 jobs for 216 files
+#18 8.151 [1/216] 1% init/php_typephp_app_config_Socket_ad574a6ba2_class_constants.cc
+#18 8.207 [2/216] 1% opt/phpx/src/misc/typephp_main.cc
+#18 8.612 [3/216] 2% init/php_typephp_app_config_Sensitive_d9244ca065_class_constants.cc
+#18 8.894 [4/216] 2% app/Wire/Providers.cc
+#18 9.225 [5/216] 3% vendor/typephp-skeleton-core/redis/src/RespError.cc
+#18 9.708 [6/216] 3% init/php_typephp_app_vendor_typephp_skeleton_core_captcha_src_SvgRenderer_9e890bbf61_class_constants.cc
+#18 10.40 [7/216] 4% vendor/typephp-skeleton-core/orm/src/Query/Compiled.cc
+#18 10.97 [8/216] 4% init/php_typephp_app_config_Event_eb51b5525f_class_constants.cc
+#18 11.48 [9/216] 5% config/App.cc
+#18 12.13 [10/216] 5% app/Listener/WriteAuditLog.cc
+#18 12.51 [11/216] 6% app/Server/MasterHttpServer.cc
+#18 12.67 [12/216] 6% vendor/typephp-skeleton-core/gateway/src/GatewayWorker.cc
+#18 12.86 [13/216] 7% app/Listener/AssignDefaultRole.cc
+#18 13.45 [14/216] 7% vendor/typephp-skeleton-core/event/src/Event.cc
+#18 13.90 [15/216] 7% app/Event/UserRegistered.cc
+#18 14.11 [16/216] 8% vendor/typephp-skeleton-core/orm/src/Query/Builder.cc
+#18 14.34 [17/216] 8% /main.cc
+#18 14.86 [18/216] 9% init/php_typephp_app_app_WebSocket_RoomProtocol_02d0816fc6_class_constants.cc
+#18 15.20 [19/216] 9% init/php_typephp_app_vendor_typephp_skeleton_core_session_src_SessionManager_da34cff8ea_class_constants.cc
+#18 15.57 [20/216] 10% vendor/typephp-skeleton-core/orm/src/Exception/ModelNotFoundException.cc
+#18 15.77 [21/216] 10% vendor/typephp-skeleton-core/route/src/RouteCollector.cc
+#18 15.80 [22/216] 11% opt/phpx/src/misc/php_cli_process_title.c
+#18 15.86 [23/216] 11% vendor/typephp-skeleton-core/orm/src/Model.cc
+#18 16.12 [24/216] 12% init/php_typephp_app_vendor_typephp_skeleton_core_log_src_Level_f46dea1c41_class_constants.cc
+#18 16.19 [25/216] 12% vendor/typephp-skeleton-core/config/src/Registry.cc
+#18 16.41 [26/216] 13% app/Service/MessageId.cc
+#18 16.69 [27/216] 13% vendor/typephp-skeleton-core/redis/src/Redis.cc
+#18 16.69 [28/216] 13% vendor/typephp-skeleton-core/server/src/Relay/RelayTarget.cc
+#18 17.20 [29/216] 14% init/php_typephp_app_app_Game_Card_997cee63c7_class_constants.cc
+#18 17.55 [30/216] 14% support/App.cc
+#18 18.56 [31/216] 15% init/php_typephp_app_config_Database_69f0cfc0b7_class_constants.cc
+#18 19.46 [32/216] 15% app/WebSocket/GameRoomHandler.cc
+#18 19.60 [33/216] 16% vendor/typephp-skeleton-core/kernel/src/RoutingCore.cc
+#18 19.78 [34/216] 16% vendor/typephp-skeleton-core/server/src/Connection/ConnectionRegistry.cc
+#18 20.17 [35/216] 17% vendor/typephp-skeleton-core/server/src/Timer/TimerTask.cc
+#18 20.20 [36/216] 17% vendor/typephp-skeleton-core/server/src/HttpServer.cc
+#18 20.32 [37/216] 18% app/Game/Rules.cc
+#18 20.73 [38/216] 18% app/Listener/SendWelcomeMail.cc
+#18 21.34 [39/216] 19% app/Tcp/EchoHandler.cc
+#18 21.99 [40/216] 19% init/php_typephp_app_vendor_typephp_skeleton_core_orm_src_Query_Builder_621626ce45_class_constants.cc
+#18 22.36 [41/216] 19% app/Generated/Wire.cc
+#18 22.71 [42/216] 20% vendor/typephp-skeleton-core/redis/src/RedisPool.cc
+#18 22.97 [43/216] 20% app/Game/RoomService.cc
+#18 22.98 [44/216] 21% vendor/typephp-skeleton-core/kernel/src/ResponseNormalizer.cc
+#18 23.16 [45/216] 21% vendor/typephp-skeleton-core/database/src/ConnectionPool.cc
+#18 23.34 [46/216] 22% support/SelfCheck.cc
+#18 23.49 [47/216] 22% vendor/typephp-skeleton-core/redis/src/Resp.cc
+#18 23.87 [48/216] 23% vendor/typephp-skeleton-core/schema/src/SchemaReader.cc
+#18 23.97 [49/216] 23% vendor/typephp-skeleton-core/validation/src/Rules/ArrayType.cc
+#18 24.41 [50/216] 24% vendor/typephp-skeleton-core/validation/src/Rules/StringType.cc
+#18 24.96 [51/216] 24% init/php_typephp_app_config_Cors_0d35e82c30_class_constants.cc
+#18 24.98 [52/216] 25% support/AotCompat.cc
+#18 25.35 [53/216] 25% vendor/typephp-skeleton-core/contracts/src/Request.cc
+#18 25.40 [54/216] 25% config/Middleware.cc
+#18 25.41 [55/216] 26% app/Game/RoomStore.cc
+#18 25.49 [56/216] 26% vendor/typephp-skeleton-core/cache/src/FileStore.cc
+#18 25.64 [57/216] 27% vendor/typephp-skeleton-core/internal-api/src/InternalClient.cc
+#18 25.86 [58/216] 27% vendor/typephp-skeleton-core/validation/src/Rules/Confirmed.cc
+#18 26.09 [59/216] 28% extension-typephp_app.cc
+#18 26.46 [60/216] 28% vendor/typephp-skeleton-core/redis/src/RedisConnection.cc
+#18 26.48 [61/216] 29% vendor/typephp-skeleton-core/validation/src/Rules/BooleanType.cc
+#18 27.01 [62/216] 29% vendor/typephp-skeleton-core/validation/src/Rules/Same.cc
+#18 27.37 [63/216] 30% vendor/typephp-skeleton-core/cors/src/CorsPolicy.cc
+#18 27.86 [64/216] 30% vendor/typephp-skeleton-core/jwt/src/Jwt.cc
+#18 28.06 [65/216] 31% app/WebSocket/DdzSocketHandler.cc
+#18 28.18 [66/216] 31% vendor/typephp-skeleton-core/kernel/src/MiddlewareChain.cc
+#18 28.38 [67/216] 32% vendor/typephp-skeleton-core/captcha/src/Captcha.cc
+#18 28.69 [68/216] 32% vendor/typephp-skeleton-core/kernel/src/RouterHandler.cc
+#18 29.36 [69/216] 32% vendor/typephp-skeleton-core/kernel/src/Kernel.cc
+#18 29.40 [70/216] 33% vendor/typephp-skeleton-core/captcha/src/CaptchaVerdict.cc
+#18 29.48 [71/216] 33% vendor/typephp-skeleton-core/redis/src/RedisSubscriber.cc
+#18 29.53 [72/216] 34% vendor/typephp-skeleton-core/session/src/Session.cc
+#18 29.76 [73/216] 34% app/Controller/SocketInternalController.cc
+#18 30.17 [74/216] 35% vendor/typephp-skeleton-core/validation/src/Rules/AlphaDash.cc
+#18 30.48 [75/216] 35% app/Socket/CommandMap.cc
+#18 30.74 [76/216] 36% vendor/typephp-skeleton-core/kernel/src/StaticFile.cc
+#18 31.26 [77/216] 36% vendor/typephp-skeleton-core/captcha/src/SvgRenderer.cc
+#18 31.63 [78/216] 37% init/php_typephp_app_support_Autoload_d002859deb_class_constants.cc
+#18 31.69 [79/216] 37% vendor/typephp-skeleton-core/server/src/Timer/TimerService.cc
+#18 32.06 [80/216] 38% app/Server/MasterWebSocketListener.cc
+#18 32.16 [81/216] 38% support/FakeConnection.cc
+#18 32.18 [82/216] 38% vendor/typephp-skeleton-core/server/src/Relay/WsRelay.cc
+#18 32.36 [83/216] 39% vendor/typephp-skeleton-core/kernel/src/App.cc
+#18 32.48 [84/216] 39% app/WebSocket/RoomProtocol.cc
+#18 32.62 [85/216] 40% init/php_typephp_app_app_Game_RoomService_ce06bde6e4_class_constants.cc
+#18 32.85 [86/216] 40% vendor/typephp-skeleton-core/session/src/FileSessionHandler.cc
+#18 33.05 [87/216] 41% vendor/typephp-skeleton-core/validation/src/Rules/Regex.cc
+#18 33.27 [88/216] 41% vendor/typephp-skeleton-core/route/src/Dispatcher.cc
+#18 33.36 [89/216] 42% vendor/typephp-skeleton-core/server/src/Tcp/FrameDecoder.cc
+#18 33.45 [90/216] 42% vendor/typephp-skeleton-core/validation/src/Rules/Email.cc
+#18 33.60 [91/216] 43% vendor/typephp-skeleton-core/socket/src/SocketConfig.cc
+#18 33.87 [92/216] 43% vendor/typephp-skeleton-core/database/src/DB.cc
+#18 33.91 [93/216] 44% vendor/typephp-skeleton-core/server/src/Relay/SseRelay.cc
+#18 33.91 [94/216] 44% vendor/typephp-skeleton-core/http/src/SwooleRequestBody.cc
+#18 34.16 [95/216] 44% vendor/typephp-skeleton-core/kernel/src/Router.cc
+#18 34.16 [96/216] 45% vendor/typephp-skeleton-core/cache/src/Store.cc
+#18 34.35 [97/216] 45% support/Events.cc
+#18 34.75 [98/216] 46% app/Game/DdzHandler.cc
+#18 35.15 [99/216] 46% vendor/typephp-skeleton-core/log/src/JsonFormatter.cc
+#18 35.52 [100/216] 47% vendor/typephp-skeleton-core/log/src/Logger.cc
+#18 35.57 [101/216] 47% vendor/typephp-skeleton-core/validation/src/Rules/IntegerType.cc
+#18 35.72 [102/216] 48% vendor/typephp-skeleton-core/validation/src/Validator.cc
+#18 35.81 [103/216] 48% vendor/typephp-skeleton-core/server/src/Listener/SseListener.cc
+#18 35.93 [104/216] 49% vendor/typephp-skeleton-core/server/src/Tcp/TcpListener.cc
+#18 35.98 [105/216] 49% vendor/typephp-skeleton-core/validation/src/Rules/Date.cc
+#18 36.18 [106/216] 50% vendor/typephp-skeleton-core/log/src/FileHandler.cc
+#18 36.53 [107/216] 50% vendor/typephp-skeleton-core/route/src/UrlGenerator.cc
+#18 36.73 [108/216] 50% vendor/typephp-skeleton-core/validation/src/Rules/Required.cc
+#18 37.65 [109/216] 51% vendor/typephp-skeleton-core/contracts/src/Response.cc
+#18 37.84 [110/216] 51% vendor/typephp-skeleton-core/kernel/src/MiddlewareResolver.cc
+#18 38.12 [111/216] 52% vendor/typephp-skeleton-core/http/src/UploadedFile.cc
+#18 38.13 [112/216] 52% vendor/typephp-skeleton-core/server/src/Connection/RegistryHolder.cc
+#18 38.15 [113/216] 53% app/Service/RoomChannel/SwooleRoomChannel.cc
+#18 38.34 [114/216] 53% vendor/typephp-skeleton-core/socket/src/Protocol/Frame.cc
+#18 38.41 [115/216] 54% vendor/typephp-skeleton-core/captcha/src/Glyphs.cc
+#18 38.52 [116/216] 54% vendor/typephp-skeleton-core/kernel/src/ControllerInvoker.cc
+#18 38.65 [117/216] 55% vendor/typephp-skeleton-core/server/src/Listener/WebSocketListener.cc
+#18 39.17 [118/216] 55% config/Route.cc
+#18 39.50 [119/216] 56% vendor/typephp-skeleton-core/http/src/SwooleResponseWriter.cc
+#18 39.59 [120/216] 56% app/Server/MasterTcpListener.cc
+#18 39.62 [121/216] 57% vendor/typephp-skeleton-core/session/src/SessionManager.cc
+#18 39.68 [122/216] 57% vendor/typephp-skeleton-core/validation/src/Exception/ValidationException.cc
+#18 39.70 [123/216] 57% vendor/typephp-skeleton-core/route/src/RouteCompiler.cc
+#18 39.77 [124/216] 58% vendor/typephp-skeleton-core/server/src/ListenConfig.cc
+#18 39.79 [125/216] 58% vendor/typephp-skeleton-core/orm/src/Relations/BelongsToMany.cc
+#18 40.10 [126/216] 59% vendor/typephp-skeleton-core/http/src/SwooleRequestAdapter.cc
+#18 40.18 [127/216] 59% vendor/typephp-skeleton-core/log/src/Level.cc
+#18 40.56 [128/216] 60% vendor/typephp-skeleton-core/validation/src/Rules/Numeric.cc
+#18 40.62 [129/216] 60% vendor/typephp-skeleton-core/cache/src/ArrayStore.cc
+#18 40.71 [130/216] 61% vendor/typephp-skeleton-core/event/src/Dispatcher.cc
+#18 40.73 [131/216] 61% vendor/typephp-skeleton-core/database/src/QueryLogger.cc
+#18 40.81 [132/216] 62% vendor/typephp-skeleton-core/config/src/Repository.cc
+#18 40.88 [133/216] 62% vendor/typephp-skeleton-core/gateway/src/SocketConnection.cc
+#18 41.02 [134/216] 63% support/WorkerStatus.cc
+#18 41.08 [135/216] 63% vendor/typephp-skeleton-core/internal-api/src/InternalTokenMiddleware.cc
+#18 41.17 [136/216] 63% vendor/typephp-skeleton-core/sensitive/src/SensitiveFilter.cc
+#18 41.69 [137/216] 64% vendor/typephp-skeleton-core/kernel/src/ControllerCore.cc
+#18 41.78 [138/216] 64% vendor/typephp-skeleton-core/push/src/PushClient.cc
+#18 41.78 [139/216] 65% vendor/typephp-skeleton-core/snowflake/src/Snowflake.cc
+#18 41.89 [140/216] 65% vendor/typephp-skeleton-core/validation/src/RuleRegistry.cc
+#18 41.93 [141/216] 66% vendor/typephp-skeleton-core/schema/src/ServerVersion.cc
+#18 41.93 [142/216] 66% vendor/typephp-skeleton-core/gateway/src/PushConsumer.cc
+#18 41.95 [143/216] 67% vendor/typephp-skeleton-core/rate-limiter/src/RateLimiter.cc
+#18 42.18 [144/216] 67% vendor/typephp-skeleton-core/server/src/SseConfig.cc
+#18 43.02 [145/216] 68% vendor/typephp-skeleton-core/gateway/src/GatewayServer.cc
+#18 43.07 [146/216] 68% vendor/typephp-skeleton-core/redis/src/RespReader.cc
+#18 43.09 [147/216] 69% vendor/typephp-skeleton-core/validation/src/Arr.cc
+#18 43.12 [148/216] 69% app/Socket/Presence.cc
+#18 43.25 [149/216] 69% vendor/typephp-skeleton-core/route/src/Route.cc
+#18 43.50 [150/216] 70% vendor/typephp-skeleton-core/push/src/OfflineQueue.cc
+#18 43.69 [151/216] 70% opt/phpx/src/misc/ps_title.c
+#18 44.18 [152/216] 71% vendor/typephp-skeleton-core/kernel/src/ExceptionHandler.cc
+#18 44.44 [153/216] 71% init/php_typephp_app_vendor_typephp_skeleton_core_captcha_src_Glyphs_90a1f88662_class_constants.cc
+#18 44.63 [154/216] 72% vendor/typephp-skeleton-core/cache/src/RedisStore.cc
+#18 44.68 [155/216] 72% vendor/typephp-skeleton-core/socket/src/Auth/Ticket.cc
+#18 44.94 [156/216] 73% vendor/typephp-skeleton-core/log/src/ContextNormalizer.cc
+#18 45.03 [157/216] 73% vendor/typephp-skeleton-core/gateway/src/NodeRegistry.cc
+#18 45.14 [158/216] 74% vendor/typephp-skeleton-core/config/src/EnvOverride.cc
+#18 45.27 [159/216] 74% vendor/typephp-skeleton-core/captcha/src/CaptchaChallenge.cc
+#18 45.91 [160/216] 75% vendor/typephp-skeleton-core/rate-limiter/src/RedisStore.cc
+#18 46.05 [161/216] 75% vendor/typephp-skeleton-core/orm/src/Query/Identifier.cc
+#18 46.32 [162/216] 75% app/WebSocket/WsMux.cc
+#18 46.35 [163/216] 76% vendor/typephp-skeleton-core/log/src/AbstractHandler.cc
+#18 46.41 [164/216] 76% vendor/typephp-skeleton-core/gateway/src/PresenceStore.cc
+#18 46.49 [165/216] 77% vendor/typephp-skeleton-core/session/src/RedisSessionHandler.cc
+#18 46.50 [166/216] 77% support/Captchas.cc
+#18 46.59 [167/216] 78% vendor/typephp-skeleton-core/cors/src/CorsMiddleware.cc
+#18 47.11 [168/216] 78% vendor/typephp-skeleton-core/validation/src/Rules/Url.cc
+#18 47.17 [169/216] 79% app/WebSocket/EchoHandler.cc
+#18 47.19 [170/216] 79% vendor/typephp-skeleton-core/http/src/MimeTypes.cc
+#18 47.26 [171/216] 80% vendor/typephp-skeleton-core/socket/src/Protocol/Command.cc
+#18 47.30 [172/216] 80% vendor/typephp-skeleton-core/cache/src/Cache.cc
+#18 47.36 [173/216] 81% vendor/typephp-skeleton-core/rate-limiter/src/InProcessStore.cc
+#18 47.56 [174/216] 81% vendor/typephp-skeleton-core/log/src/LineFormatter.cc
+#18 47.83 [175/216] 82% app/Socket/ImHandler.cc
+#18 47.87 [176/216] 82% vendor/typephp-skeleton-core/validation/src/Rules/In.cc
+#18 48.08 [177/216] 82% vendor/typephp-skeleton-core/server/src/Connection/SseConnection.cc
+#18 48.13 [178/216] 83% vendor/typephp-skeleton-core/log/src/StreamHandler.cc
+#18 48.22 [179/216] 83% app/Timer/DemoTimers.cc
+#18 48.26 [180/216] 84% vendor/typephp-skeleton-core/log/src/LoggerFactory.cc
+#18 48.27 [181/216] 84% support/RateLimits.cc
+#18 48.45 [182/216] 85% vendor/typephp-skeleton-core/server/src/Heartbeat.cc
+#18 48.51 [183/216] 85% vendor/typephp-skeleton-core/gateway/src/Session.cc
+#18 48.73 [184/216] 86% vendor/typephp-skeleton-core/gateway/src/RateLimiter.cc
+#18 48.79 [185/216] 86% vendor/typephp-skeleton-core/server/src/DrainTrigger.cc
+#18 48.89 [186/216] 87% vendor/typephp-skeleton-core/socket/src/Protocol/SocketKeys.cc
+#18 48.95 [187/216] 87% vendor/typephp-skeleton-core/log/src/Record.cc
+#18 48.99 [188/216] 88% app/Server/MasterWebSocketConnection.cc
+#18 49.02 [189/216] 88% vendor/typephp-skeleton-core/validation/src/Rules/Size.cc
+#18 49.11 [190/216] 88% app/Controller/SocketController.cc
+#18 49.18 [191/216] 89% vendor/typephp-skeleton-core/server/src/ServerManager.cc
+#18 49.27 [192/216] 89% vendor/typephp-skeleton-core/server/src/InFlight.cc
+#18 49.45 [193/216] 90% vendor/typephp-skeleton-core/validation/src/Rules/Max.cc
+#18 49.51 [194/216] 90% vendor/typephp-skeleton-core/socket/src/Protocol/CommandRouter.cc
+#18 49.57 [195/216] 91% app/Game/Card.cc
+#18 49.59 [196/216] 91% vendor/typephp-skeleton-core/orm/src/Relations/HasOne.cc
+#18 49.65 [197/216] 92% vendor/typephp-skeleton-core/orm/src/Relations/BelongsTo.cc
+#18 49.68 [198/216] 92% vendor/typephp-skeleton-core/server/src/Tcp/TcpConfig.cc
+#18 49.81 [199/216] 93% vendor/typephp-skeleton-core/database/src/ConnectionFactory.cc
+#18 49.92 [200/216] 93% vendor/typephp-skeleton-core/validation/src/Rules/Min.cc
+#18 49.95 [201/216] 94% vendor/typephp-skeleton-core/orm/src/Relations/HasMany.cc
+#18 49.96 [202/216] 94% opt/phpx/src/misc/typephp_runtime.cc
+#18 50.06 [203/216] 94% vendor/typephp-skeleton-core/route/src/DispatchResult.cc
+#18 50.15 [204/216] 95% vendor/typephp-skeleton-core/server/src/Connection/SwooleWebSocketConnection.cc
+#18 50.22 [205/216] 95% app/Controller/IndexController.cc
+#18 50.27 [206/216] 96% app/Middleware/RequestLogMiddleware.cc
+#18 50.32 [207/216] 96% support/Autoload.cc
+#18 50.43 [208/216] 97% vendor/typephp-skeleton-core/kernel/src/NextHandler.cc
+#18 50.50 [209/216] 97% vendor/typephp-skeleton-core/log/src/CoroutineLock.cc
+#18 50.51 [210/216] 98% vendor/typephp-skeleton-core/gateway/src/GatewayMetrics.cc
+#18 50.52 [211/216] 98% vendor/typephp-skeleton-core/orm/src/Paginator.cc
+#18 50.57 [212/216] 99% vendor/typephp-skeleton-core/validation/src/Rules/Between.cc
+#18 50.69 [213/216] 99% vendor/typephp-skeleton-core/orm/src/Relations/Relation.cc
+#18 50.73 [214/216] 99% app/Controller/TestController.cc
+#18 50.80 [215/216] 99% vendor/typephp-skeleton-core/rate-limiter/src/RateLimitResult.cc
+#18 51.35 [216/216] 100% init/php_typephp_app_vendor_typephp_skeleton_core_http_src_MimeTypes_2446f1755b_class_constants.cc
+#18 51.35 Successfully compiled 216 files
+#18 51.67 g++ '@/src/build/cache/link/typephp-app.rsp' -o '/out/typephp-app' -L'/opt/phpx/lib' -L'/usr/local/lib' -Wl,-rpath,'/opt/phpx/lib' -Wl,-rpath,'/usr/local/lib' -lphpx -lphp -lgmp -lgmpxx -lmpfr -lstdc++
+#18 51.67 Build successful: /out/typephp-app
+#18 51.68 + test -x /out/typephp-app
+#18 51.68 + strip --strip-unneeded /out/typephp-app
+#18 51.71 + /out/typephp-app
+#18 51.75 + out=TypePhpSkeleton v0.1.0 (TypePHP AOT)
+#18 51.75 commands: serve | gateway | doctor | help
+#18 51.75 + + echo TypePhpSkeleton v0.1.0 (TypePHP AOT)
+#18 51.75 commands: serve | gateway | doctor | help
+#18 51.75 head -3
+#18 51.75 TypePhpSkeleton v0.1.0 (TypePHP AOT)
+#18 51.75 commands: serve | gateway | doctor | help
+#18 51.75 + grep -q commands: serve
+#18 51.75 + echo TypePhpSkeleton v0.1.0 (TypePHP AOT)
+#18 51.75 commands: serve | gateway | doctor | help
+#18 51.75 + ls -l /out/typephp-app
+#18 51.76 -rwxr-xr-x 1 root root 7467064 Dec 19 17:26 /out/typephp-app
+#18 DONE 51.8s
+
+#19 [runtime-full  3/13] COPY --from=toolchain /usr/local/etc/php/conf.d/docker-php-ext-pcntl.ini /usr/local/etc/php/conf.d/docker-php-ext-pcntl.ini
+#19 CACHED
+
+#20 [runtime-full  4/13] COPY --from=toolchain /opt/phpx/lib /opt/phpx/lib
+#20 CACHED
+
+#21 [runtime-full  2/13] COPY --from=toolchain /usr/local/lib/php/extensions /usr/local/lib/php/extensions
+#21 CACHED
+
+#22 [runtime-full  5/13] COPY --from=toolchain /opt/phpx/.phpx-version /opt/phpx/.phpx-version
+#22 CACHED
+
+#23 [runtime-full  6/13] COPY --from=builder /out/typephp-app /app/typephp-app
+#23 DONE 0.1s
+
+#24 [runtime-full  7/13] COPY --from=builder /src/public /app/public
+#24 DONE 0.1s
+
+#25 [runtime-full  8/13] COPY docker/conf.d/99-typephp.ini /usr/local/etc/php/conf.d/99-typephp.ini
+#25 DONE 0.1s
+
+#26 [runtime-full  9/13] COPY docker/scripts/aot-entrypoint.sh /usr/local/bin/entrypoint
+#26 DONE 0.1s
+
+#27 [runtime-full 10/13] RUN set -eux;     printf '%s\n'         "memory_limit=1G"         'precision=17'         'error_reporting=E_ALL'         'display_errors=0'         'display_startup_errors=0'         'log_errors=1'         'error_log=/dev/stderr'         'date.timezone=UTC'         'zend.assertions=-1'         > /usr/local/etc/php/conf.d/99-runtime.ini;     rm -f /usr/local/etc/php/conf.d/docker-php-ext-opcache.ini;     chmod +x /usr/local/bin/entrypoint "/app/typephp-app";     groupadd -g "10001" typephp;     useradd -u "10001" -g typephp -s /bin/bash -M -d /app typephp;     mkdir -p /app/runtime /app/public/uploads;     printf '%s\n'         "file=typephp-app"         "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"         "sha256=$(sha256sum "/app/typephp-app" | cut -d' ' -f1)"         "size_bytes=$(wc -c < "/app/typephp-app" | tr -d ' ')"         "php=$(php -r 'echo PHP_VERSION;')"         "swoole=$(php -r 'echo SWOOLE_VERSION;')"         "phpx=$(cat /opt/phpx/.phpx-version 2>/dev/null || echo unknown)"         "base_image=phpswoole/swoole:6.3-php8.4"         > /app/BUILD-INFO.txt;     chown -R typephp:typephp /app
+#27 0.210 + printf %s\n memory_limit=1G precision=17 error_reporting=E_ALL display_errors=0 display_startup_errors=0 log_errors=1 error_log=/dev/stderr date.timezone=UTC zend.assertions=-1
+#27 0.210 + rm -f /usr/local/etc/php/conf.d/docker-php-ext-opcache.ini
+#27 0.217 + chmod +x /usr/local/bin/entrypoint /app/typephp-app
+#27 0.235 + groupadd -g 10001 typephp
+#27 0.264 + useradd -u 10001 -g typephp -s /bin/bash -M -d /app typephp
+#27 0.313 + mkdir -p /app/runtime /app/public/uploads
+#27 0.315 + date -u +%Y-%m-%dT%H:%M:%SZ
+#27 0.319 + sha256sum /app/typephp-app
+#27 0.319 + cut -d  -f1
+#27 0.327 + wc -c
+#27 0.328 + tr -d  
+#27 0.330 + php -r echo PHP_VERSION;
+#27 0.378 + php -r echo SWOOLE_VERSION;
+#27 0.409 + cat /opt/phpx/.phpx-version
+#27 0.413 + printf %s\n file=typephp-app built_at=2026-12-19T17:26:24Z sha256=0716d746965b9ebcfc5d6f013b3f300894b57b75b87e174f4bec76ceeb9ec4d5 size_bytes=7467064 php=8.4.28 swoole=6.3.0 phpx=2.9.8 base_image=phpswoole/swoole:6.3-php8.4
+#27 0.413 + chown -R typephp:typephp /app
+#27 DONE 0.4s
+
+#28 [runtime-full 11/13] RUN set -eux;     php -r 'foreach (["swoole","pdo_mysql","redis","igbinary","pcntl"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing ext: $e\n"); exit(1); } }';     php -r 'exit(defined("SWOOLE_VERSION") && function_exists("pcntl_signal") ? 0 : 1);'
+#28 0.213 + php -r foreach (["swoole","pdo_mysql","redis","igbinary","pcntl"] as $e) { if (!extension_loaded($e)) { fwrite(STDERR, "missing ext: $e\n"); exit(1); } }
+#28 0.258 + php -r exit(defined("SWOOLE_VERSION") && function_exists("pcntl_signal") ? 0 : 1);
+#28 DONE 0.3s
+
+#29 [runtime-full 12/13] RUN set -eux;     libs="/app/typephp-app /usr/local/lib/libphp.so /opt/phpx/lib/libphpx.so";     if ldd ${libs} | grep -i "not found"; then         echo "上面这些共享库在基础镜像里不存在" >&2;         exit 1;     fi
+#29 0.244 + libs=/app/typephp-app /usr/local/lib/libphp.so /opt/phpx/lib/libphpx.so
+#29 0.244 + grep -i not found
+#29 0.244 + ldd /app/typephp-app /usr/local/lib/libphp.so /opt/phpx/lib/libphpx.so
+#29 DONE 0.3s
+
+#30 [runtime-full 13/13] WORKDIR /app
+#30 DONE 0.1s
+
+#31 [runtime-pruned 1/1] RUN set -eux;     apt-get purge -y --no-install-recommends         gcc g++ cpp cpp-14 g++-14 gcc-14 binutils binutils-common         binutils-x86-64-linux-gnu dpkg-dev autoconf make pkg-config         python3 python3-minimal python3.13 supervisor inotify-tools         libasan8 libtsan2 libubsan1 libhwasan0 liblsan0;     rm -rf /usr/libexec/gcc /usr/lib/gcc            /usr/src            /usr/local/include            /usr/share/doc /usr/share/man            /usr/local/bin/phpize /usr/local/bin/php-config            /usr/local/bin/php-cgi /usr/local/bin/phpdbg            /usr/local/bin/composer            /usr/bin/composer            /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini-development            /var/lib/apt/lists/* /var/cache/apt/archives/* /root/.cache;     mkdir -p /tmp /var/tmp /run;     chmod 1777 /tmp /var/tmp;     touch /tmp/.keep /var/tmp/.keep /run/.keep;     php -r 'exit(extension_loaded("swoole") && function_exists("pcntl_signal") ? 0 : 1);'
+#31 0.223 + apt-get purge -y --no-install-recommends gcc g++ cpp cpp-14 g++-14 gcc-14 binutils binutils-common binutils-x86-64-linux-gnu dpkg-dev autoconf make pkg-config python3 python3-minimal python3.13 supervisor inotify-tools libasan8 libtsan2 libubsan1 libhwasan0 liblsan0
+#31 0.256 Reading package lists...
+#31 0.272 Building dependency tree...
+#31 0.272 Reading state information...
+#31 0.277 The following packages were automatically installed and are no longer required:
+#31 0.277   bzip2 cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu libatomic1 libcc1-0
+#31 0.277   libctf-nobfd0 libdpkg-perl libexpat1 libgdbm-compat4t64 libgdbm6t64 libgomp1
+#31 0.277   libinotifytools0 libisl23 libitm1 libjansson4 libmpc3 libmpfr6 libncursesw6
+#31 0.277   libperl5.40 libpkgconf3 libpython3-stdlib libpython3.13-minimal
+#31 0.277   libpython3.13-stdlib libquadmath0 libsframe1 m4 media-types netbase patch
+#31 0.277   perl perl-modules-5.40 pkgconf pkgconf-bin python3.13-minimal
+#31 0.277 Use 'apt autoremove' to remove them.
+#31 0.282 The following packages will be REMOVED:
+#31 0.282   autoconf* binutils* binutils-common* binutils-x86-64-linux-gnu* cpp* cpp-14*
+#31 0.282   dpkg-dev* g++* g++-14* g++-14-x86-64-linux-gnu* g++-x86-64-linux-gnu* gcc*
+#31 0.282   gcc-14* gcc-14-x86-64-linux-gnu* gcc-x86-64-linux-gnu* inotify-tools*
+#31 0.282   libasan8* libbinutils* libctf0* libgcc-14-dev* libgprofng0* libhwasan0*
+#31 0.282   liblsan0* libstdc++-14-dev* libtsan2* libubsan1* make* pkg-config* python3*
+#31 0.282   python3-autocommand* python3-inflect* python3-jaraco.context*
+#31 0.282   python3-jaraco.functools* python3-minimal* python3-more-itertools*
+#31 0.282   python3-pkg-resources* python3-typeguard* python3-typing-extensions*
+#31 0.282   python3.13* supervisor*
+#31 0.488 0 upgraded, 0 newly installed, 40 to remove and 0 not upgraded.
+#31 0.488 After this operation, 223 MB disk space will be freed.
+#31 0.505 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 15919 files and directories currently installed.)
+#31 0.585 Removing autoconf (2.72-3.1) ...
+#31 0.628 Removing g++ (4:14.2.0-1) ...
+#31 0.677 Removing g++-14 (14.2.0-19) ...
+#31 0.723 Removing gcc (4:14.2.0-1) ...
+#31 0.782 Removing gcc-14 (14.2.0-19) ...
+#31 0.855 Removing dpkg-dev (1.22.22) ...
+#31 0.895 Removing binutils (2.44-3) ...
+#31 0.930 Removing libgprofng0:amd64 (2.44-3) ...
+#31 0.980 Removing g++-x86-64-linux-gnu (4:14.2.0-1) ...
+#31 1.024 Removing g++-14-x86-64-linux-gnu (14.2.0-19) ...
+#31 1.094 Removing cpp (4:14.2.0-1) ...
+#31 1.145 Removing cpp-14 (14.2.0-19) ...
+#31 1.190 Removing gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+#31 1.236 Removing inotify-tools (4.23.9.0-2+b1) ...
+#31 1.282 Removing libstdc++-14-dev:amd64 (14.2.0-19) ...
+#31 1.402 Removing make (4.4.1-2) ...
+#31 1.446 Removing pkg-config:amd64 (1.8.1-4) ...
+#31 1.477 Removing supervisor (4.2.5-3) ...
+#31 1.486 invoke-rc.d: could not determine current runlevel
+#31 1.491 invoke-rc.d: policy-rc.d denied execution of stop.
+#31 1.642 Removing python3-pkg-resources (78.1.1-0.1) ...
+#31 1.749 Removing python3-autocommand (2.2.2-3) ...
+#31 1.836 Removing python3-jaraco.context (6.0.1-1+deb13u1) ...
+#31 1.915 Removing python3-inflect (7.3.1-2) ...
+#31 2.002 Removing python3-typeguard (4.4.2-1) ...
+#31 2.091 Removing python3-typing-extensions (4.13.2-1) ...
+#31 2.189 Removing python3-jaraco.functools (4.1.0-1) ...
+#31 2.290 Removing python3-more-itertools (10.7.0-1) ...
+#31 2.397 Removing gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+#31 2.449 Removing binutils-x86-64-linux-gnu (2.44-3) ...
+#31 2.491 Removing libctf0:amd64 (2.44-3) ...
+#31 2.523 Removing libbinutils:amd64 (2.44-3) ...
+#31 2.559 Removing binutils-common:amd64 (2.44-3) ...
+#31 2.583 Removing libgcc-14-dev:amd64 (14.2.0-19) ...
+#31 2.620 Removing libasan8:amd64 (14.2.0-19) ...
+#31 2.651 Removing libhwasan0:amd64 (14.2.0-19) ...
+#31 2.680 Removing liblsan0:amd64 (14.2.0-19) ...
+#31 2.717 Removing libtsan2:amd64 (14.2.0-19) ...
+#31 2.759 Removing libubsan1:amd64 (14.2.0-19) ...
+#31 2.788 Removing python3 (3.13.5-1) ...
+#31 2.861 Removing python3-minimal (3.13.5-1) ...
+#31 2.901 Removing python3.13 (3.13.5-2+deb13u5) ...
+#31 2.998 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#31 3.055 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 13454 files and directories currently installed.)
+#31 3.061 Purging configuration files for supervisor (4.2.5-3) ...
+#31 3.122 dpkg: warning: while removing supervisor, directory '/etc/supervisor/conf.d' not empty so not removed
+#31 3.133 Purging configuration files for binutils-common:amd64 (2.44-3) ...
+#31 3.158 Purging configuration files for python3 (3.13.5-1) ...
+#31 3.183 Purging configuration files for binutils (2.44-3) ...
+#31 3.207 Purging configuration files for dpkg-dev (1.22.22) ...
+#31 3.229 Purging configuration files for pkg-config:amd64 (1.8.1-4) ...
+#31 3.253 Purging configuration files for autoconf (2.72-3.1) ...
+#31 3.275 Purging configuration files for cpp (4:14.2.0-1) ...
+#31 3.318 + rm -rf /usr/libexec/gcc /usr/lib/gcc /usr/src /usr/local/include /usr/share/doc /usr/share/man /usr/local/bin/phpize /usr/local/bin/php-config /usr/local/bin/php-cgi /usr/local/bin/phpdbg /usr/local/bin/composer /usr/bin/composer /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini-development /var/lib/apt/lists/auxfiles /var/cache/apt/archives/lock /var/cache/apt/archives/partial /root/.cache
+#31 3.432 + mkdir -p /tmp /var/tmp /run
+#31 3.433 + chmod 1777 /tmp /var/tmp
+#31 3.434 + touch /tmp/.keep /var/tmp/.keep /run/.keep
+#31 3.437 + php -r exit(extension_loaded("swoole") && function_exists("pcntl_signal") ? 0 : 1);
+#31 DONE 3.5s
+
+#32 [runtime 1/3] COPY --from=runtime-pruned / /
+#32 DONE 1.0s
+
+#33 [runtime 2/3] WORKDIR /app
+#33 DONE 0.3s
+
+#34 [runtime 3/3] RUN ["/app/typephp-app", "--help"]
+#34 0.222 TypePhpSkeleton v0.1.0 (TypePHP AOT)
+#34 0.222 commands: serve | gateway | doctor | help
+#34 DONE 0.2s
+
+#35 exporting to image
+#35 exporting layers
+#35 exporting layers 9.5s done
+#35 exporting manifest sha256:960c9ad3ca987c10be307d8349645df05b25e6e64e673d7dc992cdab62ad75f4 0.0s done
+#35 exporting config sha256:2fa2d71e1394be48dcb2e52992352c7d61c0cb23e8e9d003545806229c60fa1a 0.0s done
+#35 exporting attestation manifest sha256:4e760b01ba145f1405894be83ffeb29b6afa9388827bbe04a21c0ad6f0fd43fc 0.0s done
+#35 exporting manifest list sha256:a6324fbb67ef91c062b035bf3803445e2a15e2609ca30a256d7f0b552a46f9dd 0.0s done
+#35 naming to docker.io/library/typephp:latest done
+#35 unpacking to docker.io/library/typephp:latest
+#35 unpacking to docker.io/library/typephp:latest 2.1s done
+#35 DONE 11.8s
+
+#36 resolving provenance for metadata file
+#36 DONE 0.0s
+ Image typephp:latest Built 
+exit=0

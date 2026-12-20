@@ -1,0 +1,231 @@
+// ---------------------------------------------------------------- 中文界面（原版菜单 / 设置 / HUD / 任务提示本地化）
+  // 原版 index.html 要求一字不改，这里在 net.js 里按文本节点做运行时替换（含打字机前缀处理）。
+  const ZH_QUALITY = { low: '低', medium: '中', high: '高', ultra: '极致' };
+  const ZH_EXACT = {
+    // ---- 标题页 ----
+    'Port Authority Breach Unit': '港务局破袭小组',
+    'Saltline Terminal · 05:42': '盐线码头 · 05:42',
+    'SALTLINE': '盐线行动',
+    'The port’s security net has gone feral. Cut its three uplinks. Reach the boat.': '港口的安保网络已经失控。切断它的三条上行链路，然后赶到快艇。',
+    'Deploy': '开始行动',
+    'Settings': '设置',
+    'Controls': '操作说明',
+    'Every surface, machine and sound is generated in your browser. Nothing is downloaded.': '所有场景、机器与音效都由浏览器实时生成，不下载任何资源。',
+    // 标题图例
+    'Move': '移动',
+    'Look': '视角',
+    'Fire': '开火',
+    'Aim': '瞄准',
+    'Reload': '装填',
+    'Cut relay': '切断中继',
+    'Jump': '跳跃',
+    'Sprint': '疾跑',
+    'Crouch': '蹲下',
+    'Pause': '暂停',
+    'Mouse': '鼠标',
+    'LMB': '左键',
+    'RMB': '右键',
+    'Space': '空格',
+    'Shift': 'Shift',
+    'Esc': 'Esc',
+    'Touch': '触屏',
+    'Left thumb moves': '左拇指移动',
+    'Right thumb looks': '右拇指转视角',
+    'Fire · Aim · Reload · Jump on screen': '屏幕上：开火 · 瞄准 · 装填 · 跳跃',
+    // ---- 暂停 ----
+    'Operation on hold': '行动暂停中',
+    'Paused': '已暂停',
+    'Click the view to capture the mouse': '点击画面以捕获鼠标',
+    'Resume recaptures the mouse.': '继续后将重新捕获鼠标。',
+    'Mouse captured — Esc releases it': '鼠标已捕获 — 按 Esc 释放',
+    'Mouse capture unavailable — move the mouse to look, rest it at a screen edge to keep turning · click fires · arrows or IJKL also turn': '无法捕获鼠标 — 移动鼠标即可转视角，贴边可继续转向 · 点击开火 · 方向键或 IJKL 也能转向',
+    'Touch controls active': '触屏操作已启用',
+    'Resume': '继续',
+    'Restart mission': '重新开始任务',
+    // ---- 阵亡 ----
+    'Breacher down': '突入队员倒下',
+    'Signal lost': '信号中断',
+    'Time survived': '存活时间',
+    'Relays cut': '已切断中继',
+    'Retry': '重试',
+    // ---- 结算 ----
+    'Berth 4 · Debrief': '4 号泊位 · 行动总结',
+    'Saltline is dark': '盐线已陷入黑暗',
+    'Rating': '评级',
+    'Clean': '干净利落',
+    'Sharp': '犀利',
+    'Surgical': '外科手术级',
+    'Steady': '稳健',
+    'Loud': '动静太大',
+    'Messy': '狼狈不堪',
+    'Time': '用时',
+    'Accuracy': '命中率',
+    'Machines destroyed': '击毁机器',
+    'Retries': '重试次数',
+    'Redeploy': '再次部署',
+    // ---- 设置面板 ----
+    'Close': '关闭',
+    'Graphics quality': '画质',
+    'low': '低',
+    'medium': '中',
+    'high': '高',
+    'ultra': '极致',
+    'Mouse sensitivity': '鼠标灵敏度',
+    'Invert Y': '反转 Y 轴',
+    'On': '开',
+    'Off': '关',
+    'Master volume': '主音量',
+    'Field of view': '视野范围',
+    'Display': '显示',
+    'Enter fullscreen': '进入全屏',
+    'Exit fullscreen': '退出全屏',
+    'Fullscreen is not available here': '当前环境不支持全屏',
+    'Keyboard · Mouse': '键盘 · 鼠标',
+    'Left button': '鼠标左键',
+    'Right button': '鼠标右键',
+    'Hold': '按住',
+    'or': '或',
+    'Melee': '近战',
+    'Left thumb, anywhere': '左拇指，任意位置',
+    'Drag the right side': '拖动右侧区域',
+    'Hold FIRE, drag to track': '按住 FIRE 并拖动跟枪',
+    'AIM toggles': 'AIM 开关切换',
+    'RLD': '装填',
+    'JUMP': '跳',
+    'Hold USE at a relay': '在中继旁按住 USE',
+    'Push the stick fully forward': '摇杆推到最前',
+    'Gamepad': '手柄',
+    // ---- 地点卡 ----
+    'Saltline Terminal · Berth 4 · 05:42': '盐线码头 · 4 号泊位 · 05:42',
+    'Port Authority Breach Unit — one breacher, no backup': '港务局破袭小组 — 单兵突入，无后援',
+    // ---- HUD ----
+    'Objective': '目标',
+    'Relays': '中继',
+    'Vitals': '生命',
+    'Control': '指挥部',
+    'Reloading': '装填中',
+    'Low ammo': '弹药不足',
+    'Empty': '弹药耗尽',
+    'R — Reload': 'R — 装填',
+    'Cut the three uplink relays': '切断三条上行中继',
+    'Cut the last relay': '切断最后一个中继',
+    'Get to the boat': '前往快艇',
+    'Cut relay A': '切断中继 A',
+    'Cut relay B': '切断中继 B',
+    'Cut relay C': '切断中继 C',
+    // ---- 无线电台词 ----
+    'Breacher, this is Control. The Harbormaster holds the berth. Cut its three uplinks — yard, shed, quay.': '突入队员，这里是指挥部。港务长控制着码头。切断它的三条上行链路——堆场、仓库、码头。',
+    'It has seen you. Gulls fly, Hounds walk. Put them down.': '它发现你了。海鸥会飞，猎犬会跑。把它们放倒。',
+    'One relay dark. It felt that — machines inbound.': '一个中继熄灭了。它感觉到了——机器正在赶来。',
+    'Two dark. It is throwing everything it has left at you.': '两个熄灭了。它正把剩下的一切都压过来。',
+    'All three dark. The boat is holding at the quay ladder, south end. Run.': '三个全灭了。快艇停在码头南端的爬梯旁。跑！',
+    'You are hit hard. Get behind steel and breathe.': '你伤得很重。躲到钢铁后面喘口气。',
+    'Breacher is aboard. Saltline is dark. Good work.': '突入队员已登艇。盐线已陷入黑暗。干得好。',
+    // ---- 触屏按钮 ----
+    'FIRE': '开火',
+    'AIM': '瞄准',
+    'USE': '使用',
+    // ---- 启动进度 ----
+    'Waking the renderer': '正在唤醒渲染器',
+    'Mixing paint, rust and rain': '正在调配油漆、铁锈与雨',
+    'Stacking containers': '正在堆叠集装箱',
+    'Raising the cranes': '正在升起起重机',
+    'Flooding the apron': '正在铺平码头地坪',
+    'Loading tracers and smoke': '正在装填曳光弹与烟雾',
+    'Checking the rifle': '正在检查步枪',
+    'Waking the Harbormaster': '正在唤醒港务长',
+    'Waiting for first light': '等待第一缕天光',
+    'Ready': '准备就绪',
+    // ---- Coop 面板标题 ----
+    'SALTLINE CO-OP': '盐线行动 · 联机合作',
+  };
+  const ZH_RE = [
+    [/^Cut the remaining (\d+) relays?$/, '切断剩余 $1 个中继'],
+    [/^Cut relay (\S+)$/, '切断中继 $1'],
+    [/^Hold\s+(\S+)\s+\u2014\s+Cut relay\s+(\S+)$/, '按住 $1 — 切断中继 $2'],
+    [/^Quality was picked for this device \((\w+)\)\. Lower it if the frame rate struggles\.$/, function (m, q) {
+      return '已为该设备自动选择画质（' + (ZH_QUALITY[q] || q) + '）。若帧率吃力可手动调低。';
+    }],
+    [/^Quality changes apply at once; shadows and reflections may take a moment to rebuild\.$/, '画质调整立即生效；阴影与反射重建可能需要一点时间。'],
+    [/^Saltline could not start: (.*)$/, '盐线行动无法启动：$1'],
+  ];
+  const ZH_SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, CODE: 1 };
+  let zhStarted = false;
+  let zhTimer = 0;
+
+  function zhLookup(str) {
+    if (!str) return null;
+    const s = str.replace(/\s+/g, ' ').trim();
+    if (!s || s.length < 2 || !/[A-Za-z]/.test(s)) return null;
+    if (Object.prototype.hasOwnProperty.call(ZH_EXACT, s)) return ZH_EXACT[s];
+    for (let i = 0; i < ZH_RE.length; i++) {
+      if (ZH_RE[i][0].test(s)) return s.replace(ZH_RE[i][0], ZH_RE[i][1]);
+    }
+    // 打字机进行中：当前文本是某个英文原文的前缀 → 按比例输出对应中文前缀
+    if (s.length >= 3) {
+      for (const k in ZH_EXACT) {
+        if (k.length > s.length + 2 && k.indexOf(s) === 0) {
+          const zh = ZH_EXACT[k];
+          const cut = Math.max(1, Math.round(zh.length * s.length / k.length));
+          return zh.slice(0, cut);
+        }
+      }
+    }
+    return null;
+  }
+
+  function zhTranslateNode(node) {
+    const cur = node.data;
+    if (node.__zhSrc === cur) { node.data = node.__zhOut; return; }
+    const out = zhLookup(cur);
+    if (out != null && out !== cur) {
+      node.__zhSrc = cur;
+      node.__zhOut = out;
+      node.data = out;
+    }
+  }
+
+  function zhFixElements() {
+    const notes = document.querySelectorAll('.panel-note');
+    for (let i = 0; i < notes.length; i++) {
+      const el = notes[i];
+      const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.indexOf('If the browser will not capture the mouse') === 0) {
+        if (el.dataset.zhNote !== '1') {
+          el.dataset.zhNote = '1';
+          el.innerHTML = '如果浏览器无法捕获鼠标：按住鼠标键拖动即可转视角（左键同样开火，右键同样瞄准）。方向键或 <kbd>I</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> 转向，<kbd>Enter</kbd> 开火。';
+        }
+      } else if (t.indexOf('Sticks move and look') === 0) {
+        if (el.dataset.zhNote !== '2') {
+          el.dataset.zhNote = '2';
+          el.textContent = '摇杆移动与转视角 · RT 开火 · LT 瞄准 · A 跳跃 · B 蹲下 · X 装填 · Y 切断中继 · L3 疾跑 · Start 暂停。';
+        }
+      }
+    }
+  }
+
+  function zhScan() {
+    if (!document.body) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || ZH_SKIP_TAGS[p.tagName]) return NodeFilter.FILTER_REJECT;
+        const d = n.data;
+        if (!d || d.length < 2 || d.length > 400 || !/[A-Za-z]/.test(d)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let n;
+    while ((n = w.nextNode())) zhTranslateNode(n);
+  }
+
+  function hookChineseUi() {
+    if (zhStarted) return;
+    zhStarted = true;
+    try { document.documentElement.lang = 'zh-CN'; document.title = '盐线行动'; } catch {}
+    const run = () => {
+      try { zhFixElements(); zhScan(); } catch {}
+      zhTimer = setTimeout(run, 160);
+    };
+    run();
+  }
